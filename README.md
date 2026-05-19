@@ -61,13 +61,14 @@ The system is composed of multiple Python and Bash scripts that work together.
        - `simulated-nodlink` 
 
 3. **Configure system settings**  
-   Create a `config.json` file in the OCR-APT working directory as follows (Users should replace the placeholders with their OpenAI API key):  
+   Create a `config.json` file in the OCR-APT working directory as follows (Users should replace the placeholders with their NVIDIA API key):  
    ```json
    {
      "repository_url_tc3": "http://localhost:7200//repositories/darpa-tc3",
      "repository_url_optc": "http://localhost:7200/repositories/darpa-optc-1day",
      "repository_url_nodlink": "http://localhost:7200/repositories/simulated-nodlink",
-     "openai_api_key": "<API_KEY>"
+     "openai_api_key": "<API_KEY>",
+     "nvidia_api_key": "<API_KEY>"
    }
    ```
    

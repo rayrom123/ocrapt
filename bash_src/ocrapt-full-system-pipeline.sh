@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 date=$(date +'%d_%m_%Y')
 echo "Available datasets ( tc3 , optc , nodlink )"
 read -p "Enter the dataset name: " dataset
@@ -74,7 +74,7 @@ then
   fi
 fi
 # default parameters
-embed_model="text-embedding-3-large"
+embed_model="nvidia/nv-embedqa-e5-v5"
 load_index="N"
 anomalous="sub"
 abnormality="Moderate"

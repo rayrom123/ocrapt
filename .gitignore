@@ -1,0 +1,41 @@
+# Ignore datasets and logs
+dataset/
+# Ignore sensitive config containing API keys
+
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Notebooks and editor configs
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

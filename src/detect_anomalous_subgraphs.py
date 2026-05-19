@@ -97,6 +97,20 @@ with open("../config.json", "r") as f:
         repository_url = config["repository_url_nodlink"]
     else:
         repository_url = config["repository_url_tc3"]
+
+# Resolve WSL gateway if running inside WSL
+import subprocess
+if "localhost" in repository_url and os.path.exists('/proc/version'):
+    with open('/proc/version', 'r') as f:
+        if 'microsoft' in f.read().lower():
+            try:
+                result = subprocess.run(['ip', 'route'], capture_output=True, text=True)
+                for line in result.stdout.splitlines():
+                    if line.startswith('default via'):
+                        gateway = line.split()[2]
+                        repository_url = repository_url.replace("localhost", gateway)
+            except Exception:
+                pass
 sparql_queries = get_extraction_queries(args.host,SourceDataset)
 
 def print_memory_usage(message=None):

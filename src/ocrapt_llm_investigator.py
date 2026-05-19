@@ -91,10 +91,10 @@ parser.add_argument('--exp-name', type=str, required=True)
 parser.add_argument('--inv-exp-name', type=str, required=True)
 parser.add_argument('--llm-exp-name', type=str, required=True)
 parser.add_argument('--GNN-model-name', type=str, required=True)
-parser.add_argument('--llm-model-source', type=str,default="openai")
-parser.add_argument('--llm-model', type=str,default="gpt-4o-mini")
-parser.add_argument('--llm-embedding-model-source', type=str,default="openai")
-parser.add_argument('--llm-embedding-model', type=str,default="text-embedding-3-large")
+parser.add_argument('--llm-model-source', type=str,default="nvidia")
+parser.add_argument('--llm-model', type=str,default="meta/llama-3.1-8b-instruct")
+parser.add_argument('--llm-embedding-model-source', type=str,default="nvidia")
+parser.add_argument('--llm-embedding-model', type=str,default="nvidia/nv-embedqa-e5-v5")
 parser.add_argument('--abnormality-level', type=str,default="Moderate")
 parser.add_argument('--anomalous', type=str, default=None)
 parser.add_argument('--load-index', action="store_true", default=False)
@@ -123,6 +123,20 @@ with open("../config.json", "r") as f:
     else:
         repository_url = config["repository_url_tc3"]
 
+# Resolve WSL gateway if running inside WSL
+import subprocess
+if "localhost" in repository_url and os.path.exists('/proc/version'):
+    with open('/proc/version', 'r') as f:
+        if 'microsoft' in f.read().lower():
+            try:
+                result = subprocess.run(['ip', 'route'], capture_output=True, text=True)
+                for line in result.stdout.splitlines():
+                    if line.startswith('default via'):
+                        gateway = line.split()[2]
+                        repository_url = repository_url.replace("localhost", gateway)
+            except Exception:
+                pass
+
 seed = 360
 MAX_IOC_CONTEXT_ATTEMPT = 3
 TOKEN_LIMIT=50000
@@ -133,6 +147,9 @@ sparql_queries = get_investigation_queries(args.host,SourceDataset)
 All_Prompts = get_llm_prompts()
 if args.llm_model_source == "openai":
     llm = OpenAI(model=args.llm_model, temperature=0, seed=seed, timeout=200,api_key=config["openai_api_key"])
+elif args.llm_model_source == "nvidia":
+    from llama_index.llms.nvidia import NVIDIA
+    llm = NVIDIA(model=args.llm_model, api_key=config["nvidia_api_key"], temperature=0, timeout=200, context_window=32768)
 elif args.llm_model_source == "deepseek":
     llm = DeepSeek(model=args.llm_model, api_key=config["deepseek_api_key"], temperature=0, seed=seed, timeout=600, context_window=CONTEXT_WINDOW)
 elif args.llm_model_source == "ollama":
@@ -146,6 +163,9 @@ if args.llm_embedding_model_source == "openai":
     os.environ["OPENAI_API_KEY"] = config["openai_api_key"]
     api_key = os.environ["OPENAI_API_KEY"]
     embed_model = OpenAIEmbedding(model=args.llm_embedding_model,api_key=config["openai_api_key"], timeout=200)
+elif args.llm_embedding_model_source == "nvidia":
+    from llama_index.embeddings.nvidia import NVIDIAEmbedding
+    embed_model = NVIDIAEmbedding(model=args.llm_embedding_model, api_key=config["nvidia_api_key"])
 elif args.llm_embedding_model_source == "ollama":
     try:
         embed_model = OllamaEmbedding(model_name=args.llm_embedding_model,base_url=config["ollama_ip"])
@@ -155,7 +175,12 @@ elif args.llm_embedding_model_source == "huggingface":
     embed_model = HuggingFaceEmbedding(model_name=args.llm_embedding_model)
 else:
     print("Undefined model source")
-splitter = SentenceSplitter(chunk_size=1024, paragraph_separator="\n")
+
+chunk_size = 1024
+if args.llm_embedding_model_source == "nvidia":
+    chunk_size = 400
+
+splitter = SentenceSplitter(chunk_size=chunk_size, paragraph_separator="\n")
 
 def init_chat_engine(index,instructions,memory,filter_map=None,k=SIM_TOP_K):
     print("Initialize the LLM model:", llm.model)
@@ -180,7 +205,7 @@ def init_chat_engine(index,instructions,memory,filter_map=None,k=SIM_TOP_K):
 
 
 class SafeSemanticSplitter(SemanticSplitterNodeParser):
-    safety_chunker : SentenceSplitter = SentenceSplitter(chunk_size=1024,paragraph_separator="\n")
+    safety_chunker : SentenceSplitter = SentenceSplitter(chunk_size=chunk_size,paragraph_separator="\n")
     def _parse_nodes(
         self,
         nodes: Sequence[BaseNode],
@@ -410,6 +435,7 @@ def retrieve_and_generated_comprehensive_report(generated_reports_index,split_by
         APT_stages = ['Initial Compromise', 'Internal Reconnaissance', 'Command and Control', 'Privilege Escalation', 'Lateral Movement', 'Maintain Persistence', 'Data Exfiltration', 'Covering Tracks']
         ioc_lst = []
         for stage in APT_stages:
+            chat_engine.reset() # Reset conversation history to prevent context window explosion
             ioc_lst.extend(retrieve_IOC_list(chat_engine,retrieve_prompt.replace("{STAGE}",stage).replace("{REPORTS}",attack_reports_names),filter_hallucination=False))
     else:
         if retrieve_prompt is None:
@@ -437,7 +463,7 @@ def index_generated_reports(generated_reports,generated_reports_index=None,repor
     else:
         generated_reports_docs.append(Document(text=generated_reports[report_of_interest],doc_id = report_of_interest,metadata={"file_name":report_of_interest}))
     if (generated_reports_index is None) or (len(generated_reports_docs) > 1):
-        generated_reports_index = VectorStoreIndex.from_documents(generated_reports_docs, embed_model=embed_model)
+        generated_reports_index = VectorStoreIndex.from_documents(generated_reports_docs, embed_model=embed_model, transformations=[splitter])
     else:
         generated_reports_index.insert(generated_reports_docs[0])
     del generated_reports_docs
@@ -516,22 +542,79 @@ def detect_and_filter_hallucination(iocs_list,processed_report):
     print("Number of detected hallucinations is: ", n_hallucination)
     return filtered_ioc_lst
 
+def flatten_list(nested_list):
+    flat_list = []
+    for item in nested_list:
+        if isinstance(item, (list, tuple)):
+            flat_list.extend(flatten_list(item))
+        elif item is not None:
+            flat_list.append(str(item))
+    return flat_list
+
 def extract_IOC_list(iocs_str):
-    pattern = r'\[.*\]'  # Matches anything between square brackets
-    match = re.search(pattern, iocs_str, re.DOTALL)  # re.DOTALL allows matching across multiple lines
+    # Try greedy matching first
+    pattern = r'\[.*\]'
+    match = re.search(pattern, iocs_str, re.DOTALL)
+    iocs_list = []
     if match:
-        # Extract the matched string
         list_str = match.group(0)
-        # Convert the string to a Python list using eval (use with caution)
         try:
-            iocs_list = ast.literal_eval(list_str)
-        except (SyntaxError, ValueError) as e:
-            print(f"Error converting output to list: {e}")
-            return []
-    else:
-        print("No list found in the text.")
-        return []
-    return iocs_list
+            parsed = ast.literal_eval(list_str)
+            if isinstance(parsed, list):
+                iocs_list = flatten_list(parsed)
+        except Exception:
+            pass
+
+    if not iocs_list:
+        # Try non-greedy matching next (find all [ ... ])
+        matches = re.findall(r'\[.*?\]', iocs_str, re.DOTALL)
+        for m in matches:
+            try:
+                parsed = ast.literal_eval(m)
+                if isinstance(parsed, list) and len(parsed) > 0:
+                    flat = flatten_list(parsed)
+                    if len(flat) > 0:
+                        iocs_list = flat
+                        break
+            except Exception:
+                pass
+
+    if not iocs_list:
+        # If all literal_eval fails, let's extract strings manually using regex
+        # Find anything inside brackets [ ... ] and extract all single/double quoted strings
+        bracket_contents = re.findall(r'\[(.*?)\]', iocs_str, re.DOTALL)
+        if bracket_contents:
+            extracted = []
+            for content in bracket_contents:
+                strings = re.findall(r'(?:\'(.*?)\'|"(.*?)")', content)
+                for s in strings:
+                    val = s[0] if s[0] else s[1]
+                    if val:
+                        extracted.append(val)
+            if extracted:
+                iocs_list = extracted
+
+    if not iocs_list:
+        # Last resort: extract any quoted strings in the entire text
+        strings = re.findall(r'(?:\'(.*?)\'|"(.*?)")', iocs_str)
+        extracted = [s[0] if s[0] else s[1] for s in strings]
+        iocs_list = [s for s in extracted if s]
+
+    # Filter out invalid IOCs (like filenames, report names, placeholders, etc.)
+    filtered = []
+    for item in iocs_list:
+        item_strip = item.strip()
+        item_lower = item_strip.lower()
+        if not item_strip:
+            continue
+        if item_lower in ["ioc", "iocs"]:
+            continue
+        if item_lower.endswith(".csv") or item_lower.endswith(".txt") or item_lower.endswith(".json"):
+            continue
+        if "subgraph" in item_lower or "report" in item_lower:
+            continue
+        filtered.append(item_strip)
+    return filtered
 
 def select_key_ioc(generated_reports, ioc_type="IP", report_of_interest=None, visited_iocs=[]):
     comprehensive_reports_index = index_generated_reports(generated_reports,report_of_interest=report_of_interest)
