@@ -1,8 +1,12 @@
 # Ignore datasets and logs
 dataset/
 # Ignore sensitive config containing API keys
+config.json
 
-
+# Ignore downloaded archives
+*.tar.xz
+GraphDB_repositories/
+GraphDB_loading_files/
 # Python cache and compiled files
 __pycache__/
 *.pyc

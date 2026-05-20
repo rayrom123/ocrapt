@@ -1,0 +1,1521 @@
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Deleting : ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test : No such file or directory
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=9.445084, ru_stime=2.964148, ru_maxrss=680656, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=145722, ru_majflt=2289, ru_nswap=0, ru_inblock=652400, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=45132, ru_nivcsw=103)
+dataset init time= 0:00:00.694239  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  26.089309453964233 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  14.309367418289185 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  14.233794212341309 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  13.897839784622192 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  15.348694562911987 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  12.401834964752197 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  12.036681890487671 seconds.
+****************************************
+Total detection time is: 108.31752228736877
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  34.6363000869751
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    108.317522
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832          108.317522      7392.019531  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832          108.317522      7392.019531  
+25%    0.888235  0.003832          108.317522      7392.019531  
+50%    0.888235  0.003832          108.317522      7392.019531  
+75%    0.888235  0.003832          108.317522      7392.019531  
+max    0.888235  0.003832          108.317522      7392.019531  
+Total time:  334.813857793808 seconds.
+program IOPS (over total time):  76.94424648296753
+I/O counters pio(read_count=20734, write_count=5028, read_bytes=4651974656, write_bytes=20480, read_chars=1267848289, write_chars=382841244)
+None
+Memory usage (ru_maxrss) :  7392.01953125  MB
+Memory usage (psutil) :  717.43359375 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  5.721028645833334
+used virtual memory GB: 1.0883407592773438  percent 14.3
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Deleting : ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test : No such file or directory
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=7.852135, ru_stime=1.881419, ru_maxrss=682596, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=154841, ru_majflt=37, ru_nswap=0, ru_inblock=7496, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=36195, ru_nivcsw=172)
+dataset init time= 0:00:00.601484  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  15.80513072013855 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  15.33240008354187 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  14.405232667922974 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  11.61370038986206 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  12.165995359420776 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  11.510438919067383 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  10.676582336425781 seconds.
+****************************************
+Total detection time is: 91.5094804763794
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  37.35984706878662
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    91.50948
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000             1.00000          1.00000  
+mean   0.888235  0.003832            91.50948       7391.78125  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832            91.50948       7391.78125  
+25%    0.888235  0.003832            91.50948       7391.78125  
+50%    0.888235  0.003832            91.50948       7391.78125  
+75%    0.888235  0.003832            91.50948       7391.78125  
+max    0.888235  0.003832            91.50948       7391.78125  
+Total time:  312.78324007987976 seconds.
+program IOPS (over total time):  82.36374811329662
+I/O counters pio(read_count=20734, write_count=5028, read_bytes=4379275264, write_bytes=20480, read_chars=1267848462, write_chars=382841224)
+None
+Memory usage (ru_maxrss) :  7391.78125  MB
+Memory usage (psutil) :  560.453125 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  8.610026041666668
+used virtual memory GB: 0.9222755432128906  percent 12.1
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Deleting : ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test : No such file or directory
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=7.742632, ru_stime=1.8302299999999998, ru_maxrss=682976, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=154162, ru_majflt=37, ru_nswap=0, ru_inblock=7504, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=36198, ru_nivcsw=194)
+dataset init time= 0:00:00.571438  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  19.124329328536987 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  14.837990999221802 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  13.143924951553345 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  14.235950231552124 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  13.90442681312561 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  13.301522493362427 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  11.138898372650146 seconds.
+****************************************
+Total detection time is: 99.68704319000244
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  39.5976505279541
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    99.687043
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832           99.687043      7391.058594  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832           99.687043      7391.058594  
+25%    0.888235  0.003832           99.687043      7391.058594  
+50%    0.888235  0.003832           99.687043      7391.058594  
+75%    0.888235  0.003832           99.687043      7391.058594  
+max    0.888235  0.003832           99.687043      7391.058594  
+Total time:  304.94547414779663 seconds.
+program IOPS (over total time):  84.4806766586542
+I/O counters pio(read_count=20734, write_count=5028, read_bytes=3958050816, write_bytes=20480, read_chars=1267848690, write_chars=382841247)
+None
+Memory usage (ru_maxrss) :  7391.05859375  MB
+Memory usage (psutil) :  495.76171875 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  10.148111979166668
+used virtual memory GB: 0.8647804260253906  percent 11.4
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=8.026701, ru_stime=2.27668, ru_maxrss=658636, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=147233, ru_majflt=2340, ru_nswap=0, ru_inblock=632880, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=46399, ru_nivcsw=109)
+dataset init time= 0:00:00.592806  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  31.73451042175293 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  15.297886371612549 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  14.041553974151611 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  13.794470071792603 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  11.834876775741577 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  25.604889631271362 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  16.78193163871765 seconds.
+****************************************
+Total detection time is: 129.09011888504028
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  41.07146334648132
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    129.090119
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832          129.090119      7398.929688  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832          129.090119      7398.929688  
+25%    0.888235  0.003832          129.090119      7398.929688  
+50%    0.888235  0.003832          129.090119      7398.929688  
+75%    0.888235  0.003832          129.090119      7398.929688  
+max    0.888235  0.003832          129.090119      7398.929688  
+Total time:  360.106942653656 seconds.
+program IOPS (over total time):  71.53985927113158
+I/O counters pio(read_count=20734, write_count=5028, read_bytes=4572999680, write_bytes=20480, read_chars=1267848728, write_chars=382841151)
+None
+Memory usage (ru_maxrss) :  7398.9296875  MB
+Memory usage (psutil) :  749.390625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  7.576497395833333
+used virtual memory GB: 1.1144943237304688  percent 14.7
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=10.559131, ru_stime=3.750253, ru_maxrss=657956, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=139928, ru_majflt=2289, ru_nswap=0, ru_inblock=653264, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47188, ru_nivcsw=66)
+dataset init time= 0:00:00.688020  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  24.709283590316772 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  14.866951942443848 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  13.497917652130127 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  14.321267127990723 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  14.647711992263794 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  14.532706260681152 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  13.931145906448364 seconds.
+****************************************
+Total detection time is: 110.50698447227478
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  44.14800977706909
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    110.506984
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832          110.506984      7382.410156  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832          110.506984      7382.410156  
+25%    0.888235  0.003832          110.506984      7382.410156  
+50%    0.888235  0.003832          110.506984      7382.410156  
+75%    0.888235  0.003832          110.506984      7382.410156  
+max    0.888235  0.003832          110.506984      7382.410156  
+Total time:  368.100613117218 seconds.
+program IOPS (over total time):  69.98630016352715
+I/O counters pio(read_count=20734, write_count=5028, read_bytes=4435390464, write_bytes=20480, read_chars=1267848169, write_chars=382841220)
+None
+Memory usage (ru_maxrss) :  7382.41015625  MB
+Memory usage (psutil) :  464.0 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  6.3720703125
+used virtual memory GB: 0.82940673828125  percent 10.9
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=7.093635, ru_stime=2.044541, ru_maxrss=659020, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=137618, ru_majflt=2351, ru_nswap=0, ru_inblock=664320, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47214, ru_nivcsw=109)
+dataset init time= 0:00:00.876367  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  32.28021788597107 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  21.711588859558105 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  16.240965366363525 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  13.197923421859741 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  13.169174671173096 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  13.715384483337402 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  13.267553329467773 seconds.
+****************************************
+Total detection time is: 123.58280801773071
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  31.57596206665039
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    123.582808
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832          123.582808      7602.515625  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832          123.582808      7602.515625  
+25%    0.888235  0.003832          123.582808      7602.515625  
+50%    0.888235  0.003832          123.582808      7602.515625  
+75%    0.888235  0.003832          123.582808      7602.515625  
+max    0.888235  0.003832          123.582808      7602.515625  
+Total time:  322.1809113025665 seconds.
+program IOPS (over total time):  79.88679371456905
+I/O counters pio(read_count=20710, write_count=5028, read_bytes=3148709888, write_bytes=20480, read_chars=1267817759, write_chars=382841152)
+None
+Memory usage (ru_maxrss) :  7602.515625  MB
+Memory usage (psutil) :  453.87890625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  16.162109375
+used virtual memory GB: 0.78216552734375  percent 10.1
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=6.42345, ru_stime=1.571021, ru_maxrss=659008, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=147246, ru_majflt=2289, ru_nswap=0, ru_inblock=653016, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47138, ru_nivcsw=21)
+dataset init time= 0:00:00.492356  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=6.324132, ru_stime=1.5115370000000001, ru_maxrss=658064, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=146674, ru_majflt=2291, ru_nswap=0, ru_inblock=653016, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47138, ru_nivcsw=155)
+dataset init time= 0:00:00.528668  sec.
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0051', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0051/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Folder Deleted
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=5.95197, ru_stime=1.529179, ru_maxrss=657696, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=146458, ru_majflt=2291, ru_nswap=0, ru_inblock=653016, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47135, ru_nivcsw=26)
+dataset init time= 0:00:00.404331  sec.
+Number of relations 50
+Remove  0  malicious samples from training set
+Total Training Samples: 539061
+Number of malicious samples: 0
+Number of benign samples: 539061
+Total Validating Samples: 27203
+Number of malicious samples: 30
+Number of benign samples: 27173
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 154133
+Number of malicious samples: 170
+Number of benign samples: 153963
+Size of input layers: 41
+****************************************
+Testing with model for node type: FLOW
+Remove  0  malicious samples from training set:
+Total Training Samples: 378015
+Number of malicious samples: 0
+Number of benign samples: 378015
+Total Validating Samples: 19989
+Number of malicious samples: 17
+Number of benign samples: 19972
+The contamination based on validating data is: 0.001
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 113271
+Number of malicious samples: 98
+Number of benign samples: 113173
+
+*****************************************
+Testing set CM:
+ [[111006   2167]
+ [    94      4]]
+Detection time:  18.85503077507019 seconds.
+****************************************
+Testing with model for node type: FILE
+Remove  0  malicious samples from training set:
+Total Training Samples: 68708
+Number of malicious samples: 0
+Number of benign samples: 68708
+Total Validating Samples: 2033
+Number of malicious samples: 8
+Number of benign samples: 2025
+The contamination based on validating data is: 0.004
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 11515
+Number of malicious samples: 43
+Number of benign samples: 11472
+
+*****************************************
+Testing set CM:
+ [[6204 5268]
+ [  30   13]]
+Detection time:  17.047372341156006 seconds.
+****************************************
+Testing with model for node type: MODULE
+Remove  0  malicious samples from training set:
+Total Training Samples: 13128
+Number of malicious samples: 0
+Number of benign samples: 13128
+Total Validating Samples: 470
+Number of malicious samples: 4
+Number of benign samples: 466
+The contamination based on validating data is: 0.009
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 2660
+Number of malicious samples: 22
+Number of benign samples: 2638
+
+*****************************************
+Testing set CM:
+ [[ 269 2369]
+ [   2   20]]
+Detection time:  14.677250862121582 seconds.
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 7061
+Number of malicious samples: 0
+Number of benign samples: 7061
+Total Validating Samples: 291
+Number of malicious samples: 1
+Number of benign samples: 290
+The contamination based on validating data is: 0.003
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 1646
+Number of malicious samples: 7
+Number of benign samples: 1639
+
+*****************************************
+Testing set CM:
+ [[1344  295]
+ [   6    1]]
+Detection time:  15.405294418334961 seconds.
+****************************************
+Testing with model for node type: THREAD
+Remove  0  malicious samples from training set:
+Total Training Samples: 65599
+Number of malicious samples: 0
+Number of benign samples: 65599
+Total Validating Samples: 3144
+Number of malicious samples: 0
+Number of benign samples: 3144
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 17814
+Number of malicious samples: 0
+Number of benign samples: 17814
+
+*****************************************
+Testing set CM:
+ [[17690   124]
+ [    0     0]]
+Detection time:  14.043941020965576 seconds.
+****************************************
+Testing with model for node type: REGISTRY
+Remove  0  malicious samples from training set:
+Total Training Samples: 6538
+Number of malicious samples: 0
+Number of benign samples: 6538
+Total Validating Samples: 1268
+Number of malicious samples: 0
+Number of benign samples: 1268
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 7185
+Number of malicious samples: 0
+Number of benign samples: 7185
+
+*****************************************
+Testing set CM:
+ [[7147   38]
+ [   0    0]]
+Detection time:  13.743378162384033 seconds.
+****************************************
+Testing with model for node type: TASK
+Remove  0  malicious samples from training set:
+Total Training Samples: 12
+Number of malicious samples: 0
+Number of benign samples: 12
+Total Validating Samples: 8
+Number of malicious samples: 0
+Number of benign samples: 8
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 42
+Number of malicious samples: 0
+Number of benign samples: 42
+
+*****************************************
+Testing set CM:
+ [[ 0 42]
+ [ 0  0]]
+Detection time:  14.802795886993408 seconds.
+****************************************
+Total detection time is: 108.57506346702576
+
+*****************************************
+
+*******************************************
+TP: 151, FP: 590, FN: 19, TN: 153373
+Precision: 0.204, Recall: 0.888, Fscore: 0.332
+Computed related nodes in  33.102832317352295
+Final AUC is: 0.49078422585105447
+Folder Deleted
+Total detection time for this run is 0    108.575063
+Name: detection_time_run, dtype: float64
+
+************************************************************
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn     fp    fn  \
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0    1.0   1.0   
+mean   0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+std         NaN        NaN       NaN        NaN    NaN       NaN    NaN   NaN   
+min    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+25%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+50%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+75%    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+max    0.996049   0.203779  0.888235   0.331504  151.0  153373.0  590.0  19.0   
+
+            tpr       fpr  detection_time_run  memory_usage_mb  
+count  1.000000  1.000000            1.000000         1.000000  
+mean   0.888235  0.003832          108.575063      7606.167969  
+std         NaN       NaN                 NaN              NaN  
+min    0.888235  0.003832          108.575063      7606.167969  
+25%    0.888235  0.003832          108.575063      7606.167969  
+50%    0.888235  0.003832          108.575063      7606.167969  
+75%    0.888235  0.003832          108.575063      7606.167969  
+max    0.888235  0.003832          108.575063      7606.167969  
+Total time:  289.76115131378174 seconds.
+program IOPS (over total time):  88.82488174589137
+I/O counters pio(read_count=20710, write_count=5028, read_bytes=3190190080, write_bytes=20480, read_chars=1267817960, write_chars=382841156)
+None
+Memory usage (ru_maxrss) :  7606.16796875  MB
+Memory usage (psutil) :  456.84765625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  14.697265625
+used virtual memory GB: 0.8030738830566406  percent 10.4

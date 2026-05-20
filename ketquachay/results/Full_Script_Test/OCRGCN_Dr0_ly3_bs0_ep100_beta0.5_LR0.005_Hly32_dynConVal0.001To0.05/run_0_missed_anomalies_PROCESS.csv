@@ -1,0 +1,7 @@
+node_uuid,Label,Model_prediction,Anomaly_score,Prediction_probability
+564a4c8f-11f3-4f7d-9e5e-0e0054854625-process,True,False,0.016036533,0.24235776
+dfcbb954-fb85-41a3-8575-9af61053f01c-process,True,False,0.008123427,0.12658355
+9a8170a9-795d-4967-935b-54d3819c0ba5-process,True,False,0.007900351,0.12331979
+89d8a0b2-5b72-402a-b50a-66f596583f53-process,True,False,0.0021023054,0.03849037
+39be10bb-2c30-4eeb-ba8b-e5685f72ef80-process,True,False,0.0016582883,0.031994097
+93ec0e68-ed37-46f8-b072-1a4199df49ab-process,True,False,0.0004992031,0.015035876

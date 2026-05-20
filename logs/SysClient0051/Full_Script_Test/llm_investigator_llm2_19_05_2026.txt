@@ -1,0 +1,1459 @@
+Namespace(dataset='optc', host='SysClient0051', root_path='../dataset/darpa_optc/SysClient0051/experiments/', exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', llm_exp_name='llm2', GNN_model_name='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', llm_model_source='nvidia', llm_model='meta/llama-3.1-8b-instruct', llm_embedding_model_source='nvidia', llm_embedding_model='nvidia/nv-embedqa-e5-v5', abnormality_level='Moderate', anomalous='sub', load_index=False, runs=1, standard_prompt=False)
+******************************************
+Run number: 0
+Seed:  360
+subgraphs detected as anomalous IDs: [0, 9, 10, 16, 2, 11, 1, 6, 7]
+Number of nodes 352
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_0.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_3.rslc",                  
+"0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_4.rslc",                   
+"0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_6.rslc",                   
+"0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_7.rslc"]                   
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_0.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_0.csv and the extracted IoCs list: [ "0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_3.rslc", "0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_4.rslc", "0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_6.rslc", "0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_7.rslc" ]. 
+
+     Summarize the optc_anomalous_subgraph_0.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                   Attack Report: Optc Anomalous Subgraph 0                                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+
+                                           Summary of Attack Behavior                                           
+
+The attack behavior observed in the optc_anomalous_subgraph_0.csv document suggests a targeted attack on a      
+Windows system. The attack started with the process svchost.exe reading the file WindowsApps on 2019-09-25      
+13:44. This event marks the Initial Compromise stage of the APT attack.                                         
+
+Subsequently, the process svchost.exe read the file resources.pri on the same timestamp, indicating an attempt  
+to gather information about the system. This event is associated with the Internal Reconnaissance stage.        
+
+The process svchost.exe then wrote to several files, including $Logfile,                                        
+0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_13.rslc,                    
+0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_14.rslc, and                
+0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_15.rslc. These events are   
+indicative of the Command and Control stage, where the attacker is establishing a connection with the           
+compromised system.                                                                                             
+
+The attack appears to be focused on maintaining persistence on the system, as evidenced by the repeated writing 
+to the same files. This behavior is consistent with the Maintain Persistence stage of the APT attack.           
+
+
+                                                 Table of IoCs                                                  
+
+                                                                                                                
+  IoC                                                          Security Context                                 
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-…   Malicious file, high likelihood of exploitation  
+  0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-…   Malicious file, high likelihood of exploitation  
+  0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-…   Malicious file, high likelihood of exploitation  
+  0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-…   Malicious file, high likelihood of exploitation  
+                                                                                                                
+
+
+                                          Chronological Log of Actions                                          
+
+                                                                                                                
+  Minute   Action                                                                                               
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  13:44    svchost.exe reads WindowsApps                                                                        
+  13:44    svchost.exe reads resources.pri                                                                      
+  13:44    svchost.exe writes to $Logfile                                                                       
+  13:44    svchost.exe writes to                                                                                
+           0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_13.rslc          
+  13:44    svchost.exe writes to                                                                                
+           0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_14.rslc          
+  13:44    svchost.exe writes to                                                                                
+           0239d121-8ed3-4b1e-95eb-5b7f9a6314ea_S-1-5-21-4190936083-3304963419-1584388968-1105_15.rslc          
+                                                                                                                
+response times is:  8.750294923782349
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_9.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe", "formatter.pyc", "generic.pyc", "genericpath.py", "getAttribute.js", "glob.pyc", "handler.pyc",  
+"hash.pyc", "hmac.pyc", "hooks.pyc", "html5", "httplib.pyc", "idna.pyc", "ie", "incoming"]                      
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_9.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_9.csv and the extracted IoCs list: [ "python.exe", "formatter.pyc", "generic.pyc", "genericpath.py", "getAttribute.js", "glob.pyc", "handler.pyc", "hash.pyc", "hmac.pyc", "hooks.pyc", "html5", "httplib.pyc", "idna.pyc", "ie" ]. 
+
+     Summarize the optc_anomalous_subgraph_9.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: optc_anomalous_subgraph_9.csv                                                                    
+
+Summary of Attack Behavior                                                                                      
+
+The attack behavior observed in the optc_anomalous_subgraph_9.csv document suggests a series of suspicious      
+activities that indicate a potential APT attack. The attack appears to have started with the execution of a     
+Python script, specifically python.exe, which was used to read various files, including formatter.pyc,          
+generic.pyc, genericpath.py, getAttribute.js, glob.pyc, handler.pyc, hash.pyc, hmac.pyc, hooks.pyc, html5,      
+httplib.pyc, idna.pyc, and ie. This activity is likely related to the Initial Compromise stage of the APT       
+attack.                                                                                                         
+
+The attacker then proceeded to execute various scripts and files, including genericpath.py, getAttribute.js, and
+html5, which may indicate an attempt to gather information and establish a foothold on the compromised system.  
+This activity is likely related to the Internal Reconnaissance stage of the APT attack.                         
+
+The attacker also executed python.exe to read glob.pyc, handler.pyc, hash.pyc, hmac.pyc, and hooks.pyc, which   
+may indicate an attempt to establish a command and control (C2) channel. This activity is likely related to the 
+Command and Control stage of the APT attack.                                                                    
+
+Table of IoCs                                                                                                   
+
+                                                                                                
+  IoC               Security Context                                                            
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  python.exe        Legitimate usage: Python interpreter. Exploitation likelihood: High.        
+  formatter.pyc     Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  generic.pyc       Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  genericpath.py    Legitimate usage: Python module. Exploitation likelihood: Medium.           
+  getAttribute.js   Legitimate usage: JavaScript file. Exploitation likelihood: Medium.         
+  glob.pyc          Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  handler.pyc       Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  hash.pyc          Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  hmac.pyc          Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  hooks.pyc         Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  html5             Legitimate usage: HTML5 file. Exploitation likelihood: Medium.              
+  httplib.pyc       Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  idna.pyc          Legitimate usage: Python compiler output. Exploitation likelihood: Low.     
+  ie                Legitimate usage: Internet Explorer file. Exploitation likelihood: Medium.  
+                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+                                                         
+  Minute   Action                                        
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  09:20    python.exe executed to read formatter.pyc.    
+  09:20    python.exe executed to read generic.pyc.      
+  09:20    python.exe executed to read genericpath.py.   
+  09:20    python.exe executed to read getAttribute.js.  
+  09:20    python.exe executed to read glob.pyc.         
+  09:20    python.exe executed to read handler.pyc.      
+  09:20    python.exe executed to read hash.pyc.         
+  09:20    python.exe executed to read hmac.pyc.         
+  09:20    python.exe executed to read hooks.pyc.        
+  09:20    python.exe executed to read html5.            
+  09:20    python.exe executed to read httplib.pyc.      
+  09:20    python.exe executed to read idna.pyc.         
+  09:20    python.exe executed to read ie.               
+                                                         
+response times is:  10.27364444732666
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_10.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "util on 2019-09-25 13:45", "util.pyc on 2019-09-25 13:45", "uuid.pyc on 2019-09-25 13:45",     
+"webelement.pyc on 2019-09-25 13:45", "win32api.pyd on 2019-09-25 13:45", "win32com on 2019-09-25 13:45",       
+"win32comext on 2019-09-25 13:45", "win32con.pyc on 2019-09-25 13:45", "win32gui.pyd on 2019-09-25 13:45",      
+"winerror.pyc on 2019-09-25 13:45", "wiredata.pyc on 2019-09-25 13:45", "xmlbuilder.pyc on 2019-09-25 13:45"]   
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_10.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_10.csv and the extracted IoCs list: [ "svchost.exe", "util", "util.pyc", "uuid.pyc", "webelement.pyc", "win32api.pyd", "win32com", "win32comext", "win32con.pyc", "win32gui.pyd", "winerror.pyc", "wiredata.pyc", "xmlbuilder.pyc" ]. 
+
+     Summarize the optc_anomalous_subgraph_10.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: Optc Anomalous Subgraph 10                                                                       
+
+Summary of Attack Behavior                                                                                      
+
+On 2019-09-25 at 13:45, an unknown threat actor initiated an attack on the system. The attack began with the    
+execution of the svchost.exe process, which is a legitimate Windows system process. However, the presence of    
+this process in the log suggests that it may have been exploited or hijacked by the threat actor.               
+
+The threat actor then proceeded to read a series of files, including util, util.pyc, uuid.pyc, webelement.pyc,  
+win32api.pyd, win32com, win32comext, win32con.pyc, win32gui.pyd, winerror.pyc, wiredata.pyc, and xmlbuilder.pyc.
+These files are likely related to a Python application or library, and their presence in the log suggests that  
+the threat actor may have been attempting to execute or manipulate them.                                        
+
+The attack appears to be in the Initial Compromise stage, where the threat actor is attempting to establish a   
+foothold on the system.                                                                                         
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC              Security Context                                                                             
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  svchost.exe      Legitimate Windows system process, but may have been exploited or hijacked by the threat     
+                   actor. Exploitation likelihood: Moderate.                                                    
+  util             Unknown file, may be a Python module or library. Exploitation likelihood: High.              
+  util.pyc         Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  uuid.pyc         Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  webelement.pyc   Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  win32api.pyd     Dynamic link library, may be a malicious payload. Exploitation likelihood: High.             
+  win32com         Unknown file, may be a Python module or library. Exploitation likelihood: High.              
+  win32comext      Unknown file, may be a Python module or library. Exploitation likelihood: High.              
+  win32con.pyc     Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  win32gui.pyd     Dynamic link library, may be a malicious payload. Exploitation likelihood: High.             
+  winerror.pyc     Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  wiredata.pyc     Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+  xmlbuilder.pyc   Compiled Python file, may be a malicious payload. Exploitation likelihood: High.             
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 13:45: svchost.exe process executed.                                                                         
+ • 13:45: util file read.                                                                                       
+ • 13:45: util.pyc file read.                                                                                   
+ • 13:45: uuid.pyc file read.                                                                                   
+ • 13:45: webelement.pyc file read.                                                                             
+ • 13:45: win32api.pyd file read.                                                                               
+ • 13:45: win32com file read.                                                                                   
+ • 13:45: win32comext file read.                                                                                
+ • 13:45: win32con.pyc file read.                                                                               
+ • 13:45: win32gui.pyd file read.                                                                               
+ • 13:45: winerror.pyc file read.                                                                               
+ • 13:45: wiredata.pyc file read.                                                                               
+ • 13:45: xmlbuilder.pyc file read.                                                                             
+response times is:  7.122724533081055
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_16.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "142.20.61.132", "142.20.61.131", "python.exe"]                                                
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_16.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_16.csv and the extracted IoCs list: [ "142.20.56.52", "142.20.61.132", "142.20.61.131", "python.exe" ]. 
+
+     Summarize the optc_anomalous_subgraph_16.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: Optc Anomalous Subgraph 16                                                                       
+
+Summary of Attack Behavior                                                                                      
+
+On September 25, 2019, at 14:36, an attacker initiated a series of processes, indicating the Initial Compromise 
+stage of the APT attack. The attacker executed the python.exe process 12 times, with the flow 142.20.56.52, and 
+another 12 times with the flow 142.20.61.132. This was followed by the execution of the python.exe process 3    
+times with the flow 142.20.61.131. The attacker continued to execute the python.exe process with the flow       
+142.20.56.52 at 14:37, and with the flow 142.20.61.132 at 14:37. The attacker then executed the python.exe      
+process with the flow 142.20.61.131 at 14:37. The attacker's actions at 14:38 indicate the Maintain Persistence 
+stage, as they continued to execute the python.exe process with the flow 142.20.56.52 and 142.20.61.132.        
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC             Security Context                                                                              
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  142.20.56.52    External IP address, likely used for initial compromise. Exploitation likelihood: High.       
+  142.20.61.132   External IP address, likely used for command and control. Exploitation likelihood: High.      
+  142.20.61.131   External IP address, likely used for command and control. Exploitation likelihood: High.      
+  python.exe      Executable file, potentially used for malicious activities. Exploitation likelihood:          
+                  Moderate.                                                                                     
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 14:36: The attacker executed the python.exe process 12 times with the flow 142.20.56.52.                     
+ • 14:36: The attacker executed the python.exe process 12 times with the flow 142.20.61.132.                    
+ • 14:36: The attacker executed the python.exe process 3 times with the flow 142.20.61.131.                     
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+ • 14:38: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:38: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+response times is:  5.147500038146973
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_2.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "dwmapi.dll", "gdi32full.dll", "logoncli.dll", "mswsock.dll", "nsi.dll", "ole32.dll",           
+"oleaut32.dll", "powrprof.dll", "profapi.dll", "shell32.DLL", "shellCommonCommonProxyStub.dll", "shlwapi.dll"]  
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_2.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_2.csv and the extracted IoCs list: [ "svchost.exe", "dwmapi.dll", "gdi32full.dll", "logoncli.dll", "mswsock.dll", "nsi.dll", "ole32.dll", "oleaut32.dll", "powrprof.dll", "profapi.dll", "shell32.DLL", "shellCommonCommonProxyStub.dll", "shlwapi.dll" ]. 
+
+     Summarize the optc_anomalous_subgraph_2.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report                                                                                                   
+
+Summary of Attack Behavior                                                                                      
+
+On 2019-09-25 at 14:21, an attacker compromised a system, initiating an Advanced Persistent Threat (APT) attack.
+The attack began with the loading of multiple modules by the process svchost.exe, which is a legitimate Windows 
+system process. However, the loading of these modules at the same time suggests a coordinated effort to         
+establish a foothold on the compromised system.                                                                 
+
+The attacker's actions can be categorized as follows:                                                           
+
+ • Initial Compromise: The attacker compromised the system, likely through a phishing or exploit attack.        
+ • Internal Reconnaissance: The attacker loaded multiple modules, including dwmapi.dll, gdi32full.dll,          
+   logoncli.dll, mswsock.dll, nsi.dll, ole32.dll, oleaut32.dll, powrprof.dll, profapi.dll, shell32.DLL,         
+   shellCommonCommonProxyStub.dll, and shlwapi.dll, to gather information about the system and its processes.   
+ • Command and Control: The attacker likely established a command and control channel to receive further        
+   instructions from the attacker's command center.                                                             
+ • Privilege Escalation: The attacker may have attempted to escalate their privileges to gain higher levels of  
+   access to the system.                                                                                        
+ • Lateral Movement: The attacker may have attempted to move laterally within the network to gain access to     
+   other systems.                                                                                               
+ • Maintain Persistence: The attacker likely established persistence on the compromised system to maintain      
+   access over time.                                                                                            
+ • Data Exfiltration: The attacker may have attempted to exfiltrate sensitive data from the compromised system. 
+ • Covering Tracks: The attacker likely attempted to cover their tracks by deleting logs and other evidence of  
+   their activities.                                                                                            
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC                              Security Context                                                             
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  svchost.exe                      Legitimate Windows system process, but can be exploited for privilege        
+                                   escalation. Likelihood: High                                                 
+  dwmapi.dll                       Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  gdi32full.dll                    Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  logoncli.dll                     Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  mswsock.dll                      Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  nsi.dll                          Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  ole32.dll                        Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  oleaut32.dll                     Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  powrprof.dll                     Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  profapi.dll                      Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  shell32.DLL                      Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  shellCommonCommonProxyStub.dll   Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+  shlwapi.dll                      Legitimate Windows module, but can be used for privilege escalation.         
+                                   Likelihood: Medium                                                           
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 14:21: The process svchost.exe loaded the module dwmapi.dll.                                                 
+ • 14:21: The process svchost.exe loaded the module gdi32full.dll.                                              
+ • 14:21: The process svchost.exe loaded the module logoncli.dll.                                               
+ • 14:21: The process svchost.exe loaded the module mswsock.dll.                                                
+ • 14:21: The process svchost.exe loaded the module nsi.dll.                                                    
+ • 14:21: The process svchost.exe loaded the module ole32.dll.                                                  
+ • 14:21: The process svchost.exe loaded the module oleaut32.dll.                                               
+ • 14:21: The process svchost.exe loaded the module powrprof.dll.                                               
+ • 14:21: The process svchost.exe loaded the module profapi.dll.                                                
+ • 14:21: The process svchost.exe loaded the module shell32.DLL.                                                
+ • 14:21: The process svchost.exe loaded the module shellCommonCommonProxyStub.dll.                             
+ • 14:21: The process svchost.exe loaded the module shlwapi.dll.                                                
+response times is:  6.5305304527282715
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_11.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "avrt.dll", "bthprops.cpl", "chrome.dll", "credui.dll", "devobj.dll", "dsparse.dll",            
+"gpapi.dll", "hid.dll", "kerberos.dll", "logoncli.dll", "msacm32.dll", "msctf.dll", "ninput.dll"]               
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_11.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_11.csv and the extracted IoCs list: [ "svchost.exe", "avrt.dll", "bthprops.cpl", "chrome.dll", "credui.dll", "devobj.dll", "dsparse.dll", "gpapi.dll", "hid.dll", "kerberos.dll", "logoncli.dll", "msacm32.dll", "msctf.dll", "ninput.dll" ]. 
+
+     Summarize the optc_anomalous_subgraph_11.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: optc_anomalous_subgraph_11.csv                                                                   
+
+Summary of Attack Behavior                                                                                      
+
+On 2019-09-25 at 13:42, an attacker initiated a series of suspicious activities, indicating a potential APT     
+attack. The attack behavior can be summarized as follows:                                                       
+
+ • The attacker exploited a vulnerability to gain initial access to the system, marking the beginning of the    
+   Initial Compromise stage.                                                                                    
+ • The attacker then executed a series of processes, including loading various modules, which is indicative of  
+   the Internal Reconnaissance stage.                                                                           
+ • The loading of multiple modules, including avrt.dll, chrome.dll, and msctf.dll, suggests that the attacker   
+   was attempting to establish a command and control (C2) channel, marking the beginning of the Command and     
+   Control stage.                                                                                               
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC            Security Context                                                      Exploitation Likelihood  
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  svchost.exe    Legitimate system process, but can be exploited for privilege         High                     
+                 escalation                                                                                     
+  avrt.dll       Legitimate module, but can be used for code execution                 Medium                   
+  bthprops.cpl   Legitimate module, but can be used for code execution                 Medium                   
+  chrome.dll     Legitimate module, but can be used for code execution                 Medium                   
+  credui.dll     Legitimate module, but can be used for code execution                 Medium                   
+  devobj.dll     Legitimate module, but can be used for code execution                 Medium                   
+  dsparse.dll    Legitimate module, but can be used for code execution                 Medium                   
+  gpapi.dll      Legitimate module, but can be used for code execution                 Medium                   
+  hid.dll        Legitimate module, but can be used for code execution                 Medium                   
+  kerberos.dll   Legitimate module, but can be used for code execution                 Medium                   
+  logoncli.dll   Legitimate module, but can be used for code execution                 Medium                   
+  msacm32.dll    Legitimate module, but can be used for code execution                 Medium                   
+  msctf.dll      Legitimate module, but can be used for code execution                 Medium                   
+  ninput.dll     Legitimate module, but can be used for code execution                 Medium                   
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 2019-09-25 13:42: svchost.exe loads module avrt.dll                                                          
+ • 2019-09-25 13:42: svchost.exe loads module bthprops.cpl                                                      
+ • 2019-09-25 13:42: svchost.exe loads module chrome.dll                                                        
+ • 2019-09-25 13:42: svchost.exe loads module credui.dll                                                        
+ • 2019-09-25 13:42: svchost.exe loads module devobj.dll                                                        
+ • 2019-09-25 13:42: svchost.exe loads module dsparse.dll                                                       
+ • 2019-09-25 13:42: svchost.exe loads module gpapi.dll                                                         
+ • 2019-09-25 13:42: svchost.exe loads module hid.dll                                                           
+ • 2019-09-25 13:42: svchost.exe loads module kerberos.dll                                                      
+ • 2019-09-25 13:42: svchost.exe loads module logoncli.dll                                                      
+ • 2019-09-25 13:42: svchost.exe loads module msacm32.dll                                                       
+ • 2019-09-25 13:42: svchost.exe loads module msctf.dll                                                         
+ • 2019-09-25 13:42: svchost.exe loads module ninput.dll                                                        
+response times is:  5.899234294891357
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_1.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "imm32.dll", "kernel32.dll", "msvcrt.dll", "mswsock.dll", "netutils.dll", "nsi.dll",            
+"ntdll.dll", "rsaenh.dll", "sechost.dll", "srvcli.dll", "sspicli.dll", "winhttp.dll", "wininet.dll"]            
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_1.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_1.csv and the extracted IoCs list: [ "svchost.exe", "imm32.dll", "kernel32.dll", "msvcrt.dll", "mswsock.dll", "netutils.dll", "nsi.dll", "ntdll.dll", "rsaenh.dll", "sechost.dll", "srvcli.dll", "sspicli.dll", "winhttp.dll", "wininet.dll" ]. 
+
+     Summarize the optc_anomalous_subgraph_1.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: Optc Anomalous Subgraph 1                                                                        
+
+Summary of Attack Behavior                                                                                      
+
+On 2019-09-25 at 10:28, an attacker initiated a series of suspicious events, indicating a potential APT attack. 
+The attack appears to be in the Initial Compromise stage, where the attacker is attempting to establish a       
+foothold on the system.                                                                                         
+
+The attacker's actions include loading multiple modules into the svchost.exe process, which is a legitimate     
+Windows system process. However, the loading of these modules may be an attempt to inject malicious code or     
+escalate privileges.                                                                                            
+
+Table of IoCs and Security Context                                                                              
+
+                                                                                                                
+  IoC            Security Context                                                                               
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  svchost.exe    Legitimate Windows system process, but may be exploited for privilege escalation.              
+  imm32.dll      A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  kernel32.dll   A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  msvcrt.dll     A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  mswsock.dll    A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  netutils.dll   A legitimate Windows library, but may be exploited for lateral movement. (Likelihood: Low)     
+  nsi.dll        A legitimate Windows library, but may be exploited for privilege escalation. (Likelihood:      
+                 Moderate)                                                                                      
+  ntdll.dll      A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  rsaenh.dll     A Windows API library, but may be exploited for code injection. (Likelihood: Moderate)         
+  sechost.dll    A legitimate Windows library, but may be exploited for privilege escalation. (Likelihood:      
+                 Moderate)                                                                                      
+  srvcli.dll     A legitimate Windows library, but may be exploited for lateral movement. (Likelihood: Low)     
+  sspicli.dll    A legitimate Windows library, but may be exploited for privilege escalation. (Likelihood:      
+                 Moderate)                                                                                      
+  winhttp.dll    A legitimate Windows library, but may be exploited for lateral movement. (Likelihood: Low)     
+  wininet.dll    A legitimate Windows library, but may be exploited for lateral movement. (Likelihood: Low)     
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 10:28: The attacker initiates the loading of multiple modules into the svchost.exe process.                  
+ • 10:28: The attacker loads imm32.dll into the svchost.exe process.                                            
+ • 10:28: The attacker loads kernel32.dll into the svchost.exe process.                                         
+ • 10:28: The attacker loads msvcrt.dll into the svchost.exe process.                                           
+ • 10:28: The attacker loads mswsock.dll into the svchost.exe process.                                          
+ • 10:28: The attacker loads netutils.dll into the svchost.exe process.                                         
+ • 10:28: The attacker loads nsi.dll into the svchost.exe process.                                              
+ • 10:28: The attacker loads ntdll.dll into the svchost.exe process.                                            
+ • 10:28: The attacker loads rsaenh.dll into the svchost.exe process.                                           
+ • 10:28: The attacker loads sechost.dll into the svchost.exe process.                                          
+ • 10:28: The attacker loads srvcli.dll into the svchost.exe process.                                           
+ • 10:28: The attacker loads sspicli.dll into the svchost.exe process.                                          
+ • 10:28: The attacker loads winhttp.dll into the svchost.exe process.                                          
+ • 10:28: The attacker loads wininet.dll into the svchost.exe process.                                          
+
+Note: The likelihood of exploitation is based on the attacker's actions and the potential for code injection or 
+privilege escalation. The likelihood is categorized as Low, Moderate, or High based on the potential impact of  
+the IoC.                                                                                                        
+response times is:  8.474412441253662
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_6.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "WMIPERFCLASS.DLL", "WMIPROV.DLL", "WMIPRVSE.EXE", "fastprox.dll", "wbemcomn.dll",              
+"wbemprox.dll", "wbemsvc.dll", "wtsapi32.dll", "PERFCOUNTER.DLL"]                                               
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing optc_anomalous_subgraph_6.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_6.csv and the extracted IoCs list: [ "svchost.exe", "WMIPERFCLASS.DLL", "WMIPROV.DLL", "WMIPRVSE.EXE", "fastprox.dll", "wbemcomn.dll", "wbemprox.dll", "wbemsvc.dll", "wtsapi32.dll", "PERFCOUNTER.DLL" ]. 
+
+     Summarize the optc_anomalous_subgraph_6.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: optc_anomalous_subgraph_6.csv                                                                    
+
+Summary of Attack Behavior                                                                                      
+
+On 2019-09-25, an attacker executed a series of suspicious actions, indicating a potential APT attack. The      
+attack began with the loading of several modules by the process svchost.exe at 14:21. These modules included    
+WMIPERFCLASS.DLL, WMIPROV.DLL, WMIPRVSE.EXE, fastprox.dll, wbemcomn.dll, wbemprox.dll, wbemsvc.dll, and         
+wtsapi32.dll. This activity suggests Initial Compromise and Internal Reconnaissance stages of the APT attack.   
+
+At 14:27, the process svchost.exe read the file PERFCOUNTER.DLL. This action may indicate Lateral Movement and  
+Maintain Persistence stages of the APT attack.                                                                  
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC                Security Context                                                                           
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  svchost.exe        Legitimate Windows process, but exploited for privilege escalation (High)                  
+  WMIPERFCLASS.DLL   Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  WMIPROV.DLL        Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  WMIPRVSE.EXE       Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  fastprox.dll       Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  wbemcomn.dll       Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  wbemprox.dll       Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  wbemsvc.dll        Windows Management Instrumentation (WMI) module, exploited for privilege escalation        
+                     (High)                                                                                     
+  wtsapi32.dll       Windows API, exploited for privilege escalation (High)                                     
+  PERFCOUNTER.DLL    Windows API, exploited for privilege escalation (High)                                     
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+                                               
+  Minute   Action                              
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  14:21    svchost.exe loads WMIPERFCLASS.DLL  
+  14:21    svchost.exe loads WMIPROV.DLL       
+  14:21    svchost.exe loads WMIPRVSE.EXE      
+  14:21    svchost.exe loads fastprox.dll      
+  14:21    svchost.exe loads wbemcomn.dll      
+  14:21    svchost.exe loads wbemprox.dll      
+  14:21    svchost.exe loads wbemsvc.dll       
+  14:21    svchost.exe loads wtsapi32.dll      
+  14:27    svchost.exe reads PERFCOUNTER.DLL   
+                                               
+response times is:  4.453276634216309
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs from the document optc_anomalous_subgraph_7.csv. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["services.exe", "2019-09-25 09:18"]                                                                            
+Filter hallucination from IOCs list
+***** Model Hallucination ********
+2019-09-25 09:18 doesn't exist in the document.
+ It will be dropped from the list
+Number of detected hallucinations is:  1
+Summarizing optc_anomalous_subgraph_7.csv
+Prompt:  
+     Based on the logs in document optc_anomalous_subgraph_7.csv and the extracted IoCs list: [ "services.exe" ]. 
+
+     Summarize the optc_anomalous_subgraph_7.csv document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+Attack Report: Optc Anomalous Subgraph 7                                                                        
+
+                                           Summary of Attack Behavior                                           
+
+On 2019-09-25 at 09:18, an initial compromise was detected, marking the beginning of a potential APT attack. The
+process services.exe was involved in adding a registry and opening an inbound flow, indicating a possible       
+attempt to establish a foothold on the system. This event corresponds to the Initial Compromise stage of the APT
+attack.                                                                                                         
+
+                                    Table of Indicators of Compromise (IoCs)                                    
+
+                                                                                                                
+  IoC            Security Context                                                                               
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  services.exe   Legitimate Windows system process, but can be exploited for privilege escalation.              
+                 Exploitation likelihood: Moderate                                                              
+                                                                                                                
+
+                                          Chronological Log of Actions                                          
+
+                                                             
+  Minute   Action                                            
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  09:18    The process services.exe added a registry.        
+  09:18    The process services.exe opened an inbound flow.  
+                                                             
+
+Note: The log events are limited to the provided information, and further investigation is required to determine
+the full scope of the attack.                                                                                   
+response times is:  2.1802098751068115
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Names of provided documents are:  "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv"
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Initial Compromise from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",            
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.                  
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Internal Reconnaissance from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.56.52", "python.exe", "142.20.61.132", 
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132",             
+"142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132               
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Command and Control from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",          
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",           
+"142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.                
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Privilege Escalation from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["svchost.exe", "avrt.dll", "bthprops.cpl"]                                                                     
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Lateral Movement from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",              
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.       
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Maintain Persistence from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131"]                                                
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Data Exfiltration from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131",              
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131",             
+"142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.       
+Prompt:  
+    The provided reports names are: "optc_anomalous_subgraph_0.csv", "optc_anomalous_subgraph_9.csv", "optc_anomalous_subgraph_10.csv", "optc_anomalous_subgraph_16.csv", "optc_anomalous_subgraph_2.csv", "optc_anomalous_subgraph_11.csv", "optc_anomalous_subgraph_1.csv", "optc_anomalous_subgraph_6.csv", "optc_anomalous_subgraph_7.csv". 
+
+    Extract the three highest-priority IoCs related to the stage: Covering Tracks from each provided reports. 
+.
+    Focus on external IP addresses, suspicious or executable files, malicious processes, and exploitable processes. 
+
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131"]                                                
+Prompt:  
+    Based on the provided reports and the extracted IoCs list: [ "142.20.56.52", "142.20.61.132", "142.20.61.131", "142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.61.132", "142.20.61.131", "svchost.exe", "avrt.dll", "bthprops.cpl", "142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131", "142.20.56.52", "python.exe", "142.20.61.132", "142.20.61.131" ]. 
+
+    Summarize all provided reports into a comprehensive attack report. 
+
+    Consider all external IP addresses, suspicious or executable files, malicious processes, and exploitable processes referenced in the provided reports.
+    
+Comprehensive Attack Report                                                                                     
+
+Summary of Attack Behavior                                                                                      
+
+The attack was a sophisticated and coordinated effort by an Advanced Persistent Threat (APT) group. The         
+attackers utilized multiple external IP addresses, suspicious executable files, and malicious processes to      
+compromise the system. The attack can be broken down into several stages:                                       
+
+ • Initial Compromise: The attackers used the external IP address 142.20.56.52 to gain initial access to the    
+   system.                                                                                                      
+ • Command and Control: The attackers used the external IP addresses 142.20.61.132 and 142.20.61.131 to         
+   establish command and control channels.                                                                      
+ • Covering Tracks: The attackers attempted to cover their tracks by executing multiple instances of the        
+   python.exe process, which is a legitimate executable file. However, the attackers also executed other        
+   suspicious processes, including svchost.exe, avrt.dll, and bthprops.cpl, which are not typically associated  
+   with legitimate system activity.                                                                             
+
+Table of IoCs                                                                                                   
+
+                                                                                                                
+  IoC             Security Context                                                                              
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  142.20.56.52    External IP address, likely used for initial compromise. Exploitation likelihood: High.       
+  142.20.61.132   External IP address, likely used for command and control. Exploitation likelihood: High.      
+  142.20.61.131   External IP address, likely used for command and control. Exploitation likelihood: High.      
+  python.exe      Executable file, potentially used for malicious activities. Exploitation likelihood:          
+                  Moderate.                                                                                     
+  svchost.exe     Executable file, potentially used for malicious activities. Exploitation likelihood:          
+                  Moderate.                                                                                     
+  avrt.dll        Dynamic link library, potentially used for malicious activities. Exploitation likelihood:     
+                  Moderate.                                                                                     
+  bthprops.cpl    Control panel file, potentially used for malicious activities. Exploitation likelihood:       
+                  Moderate.                                                                                     
+                                                                                                                
+
+Chronological Log of Actions                                                                                    
+
+ • 14:36: The attacker executed the python.exe process 12 times with the flow 142.20.56.52.                     
+ • 14:36: The attacker executed the python.exe process 12 times with the flow 142.20.61.132.                    
+ • 14:36: The attacker executed the python.exe process 3 times with the flow 142.20.61.131.                     
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:37: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+ • 14:38: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:38: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:38: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+ • 14:39: The attacker executed the svchost.exe process.                                                        
+ • 14:39: The attacker executed the avrt.dll process.                                                           
+ • 14:39: The attacker executed the bthprops.cpl process.                                                       
+ • 14:40: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:40: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:40: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+ • 14:41: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:41: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:41: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+ • 14:42: The attacker executed the python.exe process with the flow 142.20.56.52.                              
+ • 14:42: The attacker executed the python.exe process with the flow 142.20.61.132.                             
+ • 14:42: The attacker executed the python.exe process with the flow 142.20.61.131.                             
+response times is:  39.03541326522827
+Enrich the comprehensive_report with the highest-priority priority IP IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.56.52"]                                                                                                
+
+                PREFIX graph: <https://DARPA_OPTC.graph/SysClient0051/>
+                SELECT DISTINCT ?subject_type ?subject_attr ?predicate ?object_type ?object_attr ?timestamp
+                FROM <https://DARPA_OPTC.graph/SysClient0051>
+                WHERE{
+                    << ?subject ?predicate ?object >> graph:timestamp ?timestamp .
+                    ?subject graph:anomalies ?subject_isAnomalous .
+                    ?subject graph:node-type ?subject_type .
+                    # ?object graph:node-type ?object_type .
+                    ?object graph:node-type graph:FLOW .
+                    BIND(graph:FLOW AS ?object_type) . 
+                    ?subject graph:node-attribute ?subject_attr .
+                    ?object graph:node-attribute ?object_attr .
+                    ?subject graph:is_Train "False" .
+                    ?object graph:is_Train "False" .
+                    FILTER(CONTAINS(lcase(?object_attr), "142.20.56.52")) .
+                    }
+            
+                                        subject_type  ...                timestamp
+0     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 11:20:58.874
+1     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 11:21:00.093
+2     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 11:22:02.136
+3     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 11:23:02.464
+4     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 11:24:02.653
+...                                              ...  ...                      ...
+1275  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:56:31.297
+1276  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:57:31.665
+1277  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:58:31.829
+1278  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:59:31.997
+1279  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:00:32.158
+
+[1280 rows x 6 columns]
+Total number of triples before dropping duplicated actions (within one second) 1120
+Total number of triples after dropping duplicated actions (within one second) 1120
+                                                    description            timestamp
+0           svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20:58
+1           svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:21:00
+2           svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:22:02
+3           svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:23:02
+4           svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:24:02
+...                                                         ...                  ...
+1275  biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 13:56:31
+1276  biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 13:57:31
+1277  biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 13:58:31
+1278  biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 13:59:31
+1279  biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00:32
+
+[1120 rows x 2 columns]
+                                                    description         timestamp
+0      GoogleUpdate.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20
+1     biGuWCmNsuCIG.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20
+2               cmd.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20
+3           cscript.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20
+4             csrss.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 11:20
+...                                                         ...               ...
+1115            cmd.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00
+1116        cscript.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00
+1117          csrss.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00
+1118        svchost.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00
+1119       wmiprvse.exe MESSAGE_INBOUND the flow : 142.20.56.52  2019-09-25 14:00
+
+[1120 rows x 2 columns]
+prepared context document with ID context_142_20_56_52
+querying context times is:  1.310539722442627
+Number of nodes 213
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Initial Compromise from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", 
+"wmiprvse.exe"]                                                                                                 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Internal Reconnaissance from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", 
+"wmiprvse.exe"]                                                                                                 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Command and Control from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", 
+"wmiprvse.exe"]                                                                                                 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Privilege Escalation from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["csrss.exe", "svchost.exe", "wmiprvse.exe"]                                                                    
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Lateral Movement from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", 
+"wmiprvse.exe"]                                                                                                 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Maintain Persistence from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe"] 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Data Exfiltration from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["142.20.56.52"]                                                                                                
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Covering Tracks from the document context_142_20_56_52. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe"] 
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing context_142_20_56_52
+Prompt:  
+     Based on the logs in document context_142_20_56_52 and the extracted IoCs list: [ "142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe", "142.20.56.52", "GoogleUpdate.exe", "biGuWCmNsuCIG.exe", "cmd.exe", "cscript.exe", "csrss.exe", "svchost.exe", "wmiprvse.exe" ]. 
+
+     Summarize the context_142_20_56_52 document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+An error occurred: Error code: 400 - {'error': 'Input length 640 exceeds maximum allowed token size 512'}
+response times is:  9.001154899597168
+No context reports generated by LLM
+Couldn't find context of IOC 142.20.56.52 in the PG database
+Enrich the comprehensive_report with the following highest-priority priority IP IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.56.52"]                                                                                                
+["142.20.61.132"]                                                                                               
+
+                PREFIX graph: <https://DARPA_OPTC.graph/SysClient0051/>
+                SELECT DISTINCT ?subject_type ?subject_attr ?predicate ?object_type ?object_attr ?timestamp
+                FROM <https://DARPA_OPTC.graph/SysClient0051>
+                WHERE{
+                    << ?subject ?predicate ?object >> graph:timestamp ?timestamp .
+                    ?subject graph:anomalies ?subject_isAnomalous .
+                    ?subject graph:node-type ?subject_type .
+                    # ?object graph:node-type ?object_type .
+                    ?object graph:node-type graph:FLOW .
+                    BIND(graph:FLOW AS ?object_type) . 
+                    ?subject graph:node-attribute ?subject_attr .
+                    ?object graph:node-attribute ?object_attr .
+                    ?subject graph:is_Train "False" .
+                    ?object graph:is_Train "False" .
+                    FILTER(CONTAINS(lcase(?object_attr), "142.20.61.132")) .
+                    }
+            
+Empty DataFrame
+Columns: []
+Index: []
+The query didn't return any data
+Couldn't find context of IOC 142.20.61.132 in the PG database
+Enrich the comprehensive_report with the following highest-priority priority IP IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.61.132"]                                                                                               
+["142.20.61.131"]                                                                                               
+
+                PREFIX graph: <https://DARPA_OPTC.graph/SysClient0051/>
+                SELECT DISTINCT ?subject_type ?subject_attr ?predicate ?object_type ?object_attr ?timestamp
+                FROM <https://DARPA_OPTC.graph/SysClient0051>
+                WHERE{
+                    << ?subject ?predicate ?object >> graph:timestamp ?timestamp .
+                    ?subject graph:anomalies ?subject_isAnomalous .
+                    ?subject graph:node-type ?subject_type .
+                    # ?object graph:node-type ?object_type .
+                    ?object graph:node-type graph:FLOW .
+                    BIND(graph:FLOW AS ?object_type) . 
+                    ?subject graph:node-attribute ?subject_attr .
+                    ?object graph:node-attribute ?object_attr .
+                    ?subject graph:is_Train "False" .
+                    ?object graph:is_Train "False" .
+                    FILTER(CONTAINS(lcase(?object_attr), "142.20.61.131")) .
+                    }
+            
+Empty DataFrame
+Columns: []
+Index: []
+The query didn't return any data
+Couldn't find context of IOC 142.20.61.131 in the PG database
+Enrich the comprehensive_report with the following highest-priority priority IP IoC
+Couldn't find context of IOC type IP in the PG database, after trying with 3 different IOCs
+Enrich the comprehensive_report with the highest-priority priority process IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.61.132"]                                                                                               
+["142.20.61.131"]                                                                                               
+["python.exe"]                                                                                                  
+
+                PREFIX graph: <https://DARPA_OPTC.graph/SysClient0051/>
+
+                SELECT DISTINCT ?subject_type ?subject_attr ?predicate ?object_type ?object_attr ?timestamp
+                FROM <https://DARPA_OPTC.graph/SysClient0051>
+                WHERE{
+                    << ?subject ?predicate ?object >> graph:timestamp ?timestamp .
+                    ?subject graph:anomalies ?subject_isAnomalous .
+                    ?subject graph:node-type ?subject_type .
+                    ?object graph:node-type ?object_type . 
+                    ?subject graph:node-attribute ?subject_attr .
+                    ?object graph:node-attribute ?object_attr .
+                    ?subject graph:is_Train "False" .
+                    ?object graph:is_Train "False" .
+                    # FILTER(CONTAINS(?subject_attr, "python.exe") || CONTAINS(?object_attr, "python.exe")) .
+                    FILTER(CONTAINS(lcase(?subject_attr), "python.exe")) .
+                    FILTER(?object_type IN (graph:FLOW , graph:FILE)).
+                    FILTER(?subject_type IN (graph:PROCESS)).
+                    }
+            
+                                        subject_type  ...                timestamp
+0     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:16:29.819
+1     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:16:30.819
+2     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:16:31.820
+3     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:16:32.820
+4     https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 14:16:33.820
+...                                              ...  ...                      ...
+2407  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:55:36.985
+2408  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:55:37.016
+2409  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:55:37.061
+2410  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:55:37.062
+2411  https://DARPA_OPTC.graph/SysClient0051/PROCESS  ...  2019-09-25 13:55:37.140
+
+[2412 rows x 6 columns]
+Total number of triples before dropping duplicated actions (within one second) 2412
+Total number of triples after dropping duplicated actions (within one second) 1638
+                                        description            timestamp
+0     python.exe START_INBOUND the flow : 225.0.0.1  2019-09-25 14:16:29
+1     python.exe START_INBOUND the flow : 225.0.0.1  2019-09-25 14:16:30
+2     python.exe START_INBOUND the flow : 225.0.0.1  2019-09-25 14:16:31
+3     python.exe START_INBOUND the flow : 225.0.0.1  2019-09-25 14:16:32
+4     python.exe START_INBOUND the flow : 225.0.0.1  2019-09-25 14:16:33
+...                                             ...                  ...
+2405        python.exe READ the file : ntlanman.dll  2019-09-25 13:55:32
+2406         python.exe READ the file : davclnt.dll  2019-09-25 13:55:32
+2407         python.exe READ the file : davclnt.dll  2019-09-25 13:55:36
+2408         python.exe READ the file : DAVHLPR.dll  2019-09-25 13:55:37
+2409         python.exe MODIFY the file : namespace  2019-09-25 13:55:37
+
+[1638 rows x 2 columns]
+                                                          description         timestamp
+0                   python.exe READ the file : __init__.pyc (2 times)  2019-09-25 09:19
+1               python.exe READ the file : easy-install.pth (2 times)  2019-09-25 09:19
+2     python.exe READ the file : setuptools-0.7.2-py2.7.egg (2 times)  2019-09-25 09:19
+3                                     python.exe READ the file : $Mft  2019-09-25 09:19
+4                              python.exe READ the file : MSVCR90.dll  2019-09-25 09:19
+...                                                               ...               ...
+1019         python.exe START_INBOUND the flow : 225.0.0.1 (60 times)  2019-09-25 14:18
+1020         python.exe START_INBOUND the flow : 225.0.0.1 (60 times)  2019-09-25 14:19
+1021         python.exe START_INBOUND the flow : 225.0.0.1 (60 times)  2019-09-25 14:20
+1022         python.exe START_INBOUND the flow : 225.0.0.1 (31 times)  2019-09-25 14:21
+1023                    python.exe START_INBOUND the flow : 225.0.0.2  2019-09-25 14:21
+
+[1024 rows x 2 columns]
+prepared context document with ID context_python
+querying context times is:  46.56379222869873
+Number of nodes 143
+Initialze the memory
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Initial Compromise from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe", "incoming", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc",    
+"ipaddress-1.0.22.dist-info", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "isDisplayed.js", "key_actions.pyc",     
+"key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc"]                                                           
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Internal Reconnaissance from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe READ the file : incoming on 2019-09-25 09:20", "python.exe READ the file : incoming.pyc on         
+2019-09-25 09:20", "python.exe READ the file : inet.pyc on 2019-09-25 09:20", "python.exe READ the file :       
+input_device.pyc on 2019-09-25 09:20", "python.exe READ the file : integer.pyc on 2019-09-25 09:20", "python.exe
+READ the file : interaction.pyc on 2019-09-25 09:20"]                                                           
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Command and Control from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe READ the file : incoming on 2019-09-25 09:20", "python.exe READ the file : incoming.pyc on         
+2019-09-25 09:20"]                                                                                              
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Privilege Escalation from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe READ the file : logger.pyc on 2019-09-25 09:20", "python.exe READ the file : log.pyc on 2019-09-25 
+09:20"]                                                                                                         
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Lateral Movement from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc",                
+"ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc",             
+"logger.pyc"]                                                                                                   
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Maintain Persistence from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc",                
+"ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc",             
+"logger.pyc"]                                                                                                   
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Data Exfiltration from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["incoming", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc",                  
+"ipaddress-1.0.22.dist-info", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "isDisplayed.js", "key_actions.pyc",     
+"key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc"]                                                           
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Prompt:  
+    The provided document contains log events related to anomaly detection alerts. 
+
+    Extract the list of IoCs related to the stage: Covering Tracks from the document context_python. 
+    Return the output ONLY as a JSON list of strings, formatted EXACTLY as: ["IoC1", "IoC2"].
+    DO NOT return any Python code, scripts, markdown code blocks (such as ```python), explanations, or notes.
+    
+["python.exe READ the file : isDisplayed.js on 2019-09-25 09:20."]                                              
+Filter hallucination from IOCs list
+Number of detected hallucinations is:  0
+Summarizing context_python
+Prompt:  
+     Based on the logs in document context_python and the extracted IoCs list: [ "python.exe", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc", "ipaddress-1.0.22.dist-info", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "isDisplayed.js", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc", "python.exe READ the file : incoming", "python.exe READ the file : incoming.pyc", "python.exe READ the file : inet.pyc", "python.exe READ the file : input_device.pyc", "python.exe READ the file : integer.pyc", "python.exe READ the file : interaction.pyc", "python.exe READ the file : incoming", "python.exe READ the file : incoming.pyc", "python.exe READ the file : logger.pyc", "python.exe READ the file : log.pyc", "python.exe", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc", "python.exe", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc", "incoming.pyc", "inet.pyc", "input_device.pyc", "integer.pyc", "interaction.pyc", "ipaddress-1.0.22.dist-info", "ipaddress.pyc", "ipv4.pyc", "ipv6.pyc", "isDisplayed.js", "key_actions.pyc", "key_input.pyc", "keys.pyc", "log.pyc", "logger.pyc", "python.exe READ the file : isDisplayed.js" ]. 
+
+     Summarize the context_python document into an attack report. 
+
+     The attack report includes the following sections: 
+
+     - A concise summary of the attack behavior, detailing key events and actions taken during the incident. 
+ Where applicable, specify the corresponding stage of the APT attack. 
+
+     - A table of IoCs detected in the document. 
+ Based on your cybersecurity expertise, add a concise security context beside each detected IoC, including the legitimate usage and exploitation likelihood. 
+
+     - A list of chronological log of actions, organized by minute. 
+
+     
+An error occurred: Error code: 400 - {'error': 'Input length 896 exceeds maximum allowed token size 512'}
+response times is:  7.3869898319244385
+No context reports generated by LLM
+
+                PREFIX graph: <https://DARPA_OPTC.graph/SysClient0051/>
+                SELECT DISTINCT ?subject_type ?subject_attr ?predicate ?object_type ?object_attr ?timestamp
+                FROM <https://DARPA_OPTC.graph/SysClient0051>
+                WHERE{
+                    << ?subject ?predicate ?object >> graph:timestamp ?timestamp .
+                    ?subject graph:anomalies ?subject_isAnomalous .
+                    ?subject graph:node-type ?subject_type .
+                    # ?object graph:node-type ?object_type .
+                    ?object graph:node-type graph:FILE .
+                    BIND(graph:FILE AS ?object_type) . 
+                    ?subject graph:node-attribute ?subject_attr .
+                    ?object graph:node-attribute ?object_attr .
+                    ?subject graph:is_Train "False" .
+                    ?object graph:is_Train "False" .
+                    FILTER(CONTAINS(lcase(?object_attr), "python.exe")) .
+                    }
+            
+Empty DataFrame
+Columns: []
+Index: []
+The query didn't return any data
+Couldn't find context of IOC python.exe in the PG database
+Enrich the comprehensive_report with the following highest-priority priority process IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.61.132"]                                                                                               
+["142.20.61.131"]                                                                                               
+["142.20.56.52"]                                                                                                
+[""]                                                                                                            
+No IOC selected from the document
+Couldn't find context of IOC type process in the PG database, after trying with 3 different IOCs
+Enrich the comprehensive_report with the highest-priority priority file IoC
+Initialize the LLM model: meta/llama-3.1-8b-instruct
+["142.20.61.132"]                                                                                               
+["142.20.61.131"]                                                                                               
+["142.20.56.52"]                                                                                                
+[""]                                                                                                            
+No IOC selected from the document
+None
+Memory usage (ru_maxrss) :  585.29296875  MB
+Memory usage (psutil) :  585.46484375 MB
+The CPU usage is (per process):  0.2
+The CPU usage is :  2.9052734375
+used virtual memory GB: 0.8324928283691406  percent 10.7
+Total time:  233.46968293190002 seconds.

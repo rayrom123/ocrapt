@@ -57,6 +57,6 @@ Sau khi cài xong, bạn hãy bật GraphDB và chạy lại lệnh bash ocrapt-
 
 Nếu bạn chỉ muốn xem thử hệ thống hoạt động như thế nào, hãy thử với bộ dataset nhỏ gọn hơn như nodlink hoặc optc (với host SimulatedUbuntu hoặc SysClient0051). Các bộ dữ liệu này nhẹ hơn rất nhiều và thường không bị tràn RAM.
 
-Nhập: dataset optc, host SysClient0051, exp name Full_Script_Test, runs 1, detect GNN: n, generate LLM: y, model y, exp anomalous: Full_Script_Test, load indexed: n, LLM exp: demollm1).
+Nhập: dataset optc, host SysClient0051, exp name Full_Script_Test, runs 1, detect GNN: n, generate LLM: y, model y, exp anomalous: Full_Script_Test, load indexed: n, LLM exp: demollm1.
 
 Báo cáo tổng hợp cuối cùng không lỗi chắc chắn sẽ được lưu thành công tại: 📁 dataset/darpa_optc/SysClient0051/experiments/LLM_investigator_reports/demollm1/

@@ -1,0 +1,2597 @@
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Check Covered IOCs in all dataset nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=9.346417, ru_stime=2.359906, ru_maxrss=901164, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=270992, ru_majflt=1208, ru_nswap=0, ru_inblock=430192, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47787, ru_nivcsw=120)
+DEBUG: Number of testing cases  154133
+DEBUG:  {'FILE': 0, 'FLOW': 1, 'MODULE': 2, 'PROCESS': 3, 'REGISTRY': 4, 'TASK': 5, 'THREAD': 6, ('PROCESS', 'ADD', 'REGISTRY'): 0, ('PROCESS', 'CREATE', 'FILE'): 1, ('PROCESS', 'CREATE', 'PROCESS'): 2, ('PROCESS', 'CREATE', 'TASK'): 3, ('PROCESS', 'CREATE', 'THREAD'): 4, ('PROCESS', 'DELETE', 'FILE'): 5, ('PROCESS', 'DELETE', 'TASK'): 6, ('PROCESS', 'EDIT', 'REGISTRY'): 7, ('PROCESS', 'LOAD', 'MODULE'): 8, ('PROCESS', 'MESSAGE_INBOUND', 'FLOW'): 9, ('PROCESS', 'MESSAGE_OUTBOUND', 'FLOW'): 10, ('PROCESS', 'MODIFY', 'FILE'): 11, ('PROCESS', 'MODIFY', 'TASK'): 12, ('PROCESS', 'OPEN', 'PROCESS'): 13, ('PROCESS', 'OPEN_INBOUND', 'FLOW'): 14, ('PROCESS', 'READ', 'FILE'): 15, ('PROCESS', 'REMOTE_CREATE', 'THREAD'): 16, ('PROCESS', 'REMOVE', 'REGISTRY'): 17, ('PROCESS', 'RENAME', 'FILE'): 18, ('PROCESS', 'START', 'TASK'): 19, ('PROCESS', 'START_INBOUND', 'FLOW'): 20, ('PROCESS', 'START_OUTBOUND', 'FLOW'): 21, ('PROCESS', 'TERMINATE', 'PROCESS'): 22, ('PROCESS', 'TERMINATE', 'THREAD'): 23, ('PROCESS', 'WRITE', 'FILE'): 24, ('REGISTRY', 'inv_ADD', 'PROCESS'): 25, ('FILE', 'inv_CREATE', 'PROCESS'): 26, ('PROCESS', 'inv_CREATE', 'PROCESS'): 27, ('TASK', 'inv_CREATE', 'PROCESS'): 28, ('THREAD', 'inv_CREATE', 'PROCESS'): 29, ('FILE', 'inv_DELETE', 'PROCESS'): 30, ('TASK', 'inv_DELETE', 'PROCESS'): 31, ('REGISTRY', 'inv_EDIT', 'PROCESS'): 32, ('MODULE', 'inv_LOAD', 'PROCESS'): 33, ('FLOW', 'inv_MESSAGE_INBOUND', 'PROCESS'): 34, ('FLOW', 'inv_MESSAGE_OUTBOUND', 'PROCESS'): 35, ('FILE', 'inv_MODIFY', 'PROCESS'): 36, ('TASK', 'inv_MODIFY', 'PROCESS'): 37, ('PROCESS', 'inv_OPEN', 'PROCESS'): 38, ('FLOW', 'inv_OPEN_INBOUND', 'PROCESS'): 39, ('FILE', 'inv_READ', 'PROCESS'): 40, ('THREAD', 'inv_REMOTE_CREATE', 'PROCESS'): 41, ('REGISTRY', 'inv_REMOVE', 'PROCESS'): 42, ('FILE', 'inv_RENAME', 'PROCESS'): 43, ('TASK', 'inv_START', 'PROCESS'): 44, ('FLOW', 'inv_START_INBOUND', 'PROCESS'): 45, ('FLOW', 'inv_START_OUTBOUND', 'PROCESS'): 46, ('PROCESS', 'inv_TERMINATE', 'PROCESS'): 47, ('THREAD', 'inv_TERMINATE', 'PROCESS'): 48, ('FILE', 'inv_WRITE', 'PROCESS'): 49}
+DEBUG: edge_index stats tensor(9914679469400) tensor(0) tensor(720396)
+******************************************
+Run number: 0
+Seed:  360
+Number of anomalies nodes:  10341
+malicious nodes per node type: node_type
+FLOW       98
+FILE       43
+MODULE     22
+PROCESS     7
+Name: count, dtype: int64
+Number of benign nodes predicted anomalies:  10303
+Number of malicious nodes predicted anomalies:  38
+Number of nodes labelled malicious:  170
+Check Covered IOCs in all raised anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Number of inserted anomalies nodes: 10341
+Number of nodes with attributes 16858
+Total number of triples before dropping node attributes 394019
+Total number of triples after dropping node attributes 394019
+Total number of triples before dropping duplicated actions (within one second) 394019
+Total number of triples after dropping duplicated actions (within one second) 362685
+Number of nodes in queried subgraph object: 19019
+Number of edges in queried subgraph object: 362685
+The subgraph query time is:  53.27777028083801 seconds.
+Number of initially disconnected nodes nodes: 0
+Number of initially correlated nodes: 10341
+Total number of MODULE nodes is 2389 
+Number of seed nodes for   MODULE is 15
+Total number of PROCESS nodes is 296 
+Number of seed nodes for   PROCESS is 15
+Total number of FLOW nodes is 2171 
+Number of seed nodes for   FLOW is 15
+Total number of FILE nodes is 5281 
+Number of seed nodes for   FILE is 15
+Total Number of seed nodes: 60
+Debug: seed node is bf78bcd8-4b44-459a-b655-87fb40916a87-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004127979278564453 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 0, number of remaining anomalous nodes is 10341
+Debug: seed node is 94069d7f-bc7a-414b-a448-a532dd605a42-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004182338714599609 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 1, number of remaining anomalous nodes is 10341
+Debug: seed node is 63b990c1-6b8a-4695-9e3d-8c7c9f0e02ae-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003635883331298828 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 2, number of remaining anomalous nodes is 10341
+Debug: seed node is 0e980426-0276-49b0-8982-5284ab43e473-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0038352012634277344 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 3, number of remaining anomalous nodes is 10341
+Debug: seed node is 125a3b27-9f61-4650-b019-01899997af78-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004025697708129883 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 4, number of remaining anomalous nodes is 10341
+Debug: seed node is 2c092e10-84d3-4755-bb26-08557e182eeb-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003892660140991211 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 5, number of remaining anomalous nodes is 10341
+Debug: seed node is 2ece20b1-1458-4a25-89c5-7f53fef46853-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003743886947631836 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 6, number of remaining anomalous nodes is 10341
+Debug: seed node is 4402d5fa-9233-4b10-bae2-c4c0f90556d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003574848175048828 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 7, number of remaining anomalous nodes is 10341
+Debug: seed node is 53a9c611-bbd6-43ae-aa00-046a72d59cb8-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0026597976684570312 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 8, number of remaining anomalous nodes is 10341
+Debug: seed node is 7b8a7fc0-789c-406a-a5e3-7c053e063bfc-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0030791759490966797 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 9, number of remaining anomalous nodes is 10341
+Debug: seed node is b91b7933-fa21-4c15-a452-37d9e0348a44-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004099845886230469 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 10, number of remaining anomalous nodes is 10341
+Debug: seed node is c4f80ddc-7d96-4602-ac54-a7285d3086d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0037078857421875 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 11, number of remaining anomalous nodes is 10341
+Debug: seed node is cfd9370a-342c-487f-95e8-963f10cc7fd1-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004000425338745117 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 12, number of remaining anomalous nodes is 10341
+Debug: seed node is e0008223-ea2a-4cec-83b1-a448969ee998-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0035774707794189453 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 13, number of remaining anomalous nodes is 10341
+Debug: seed node is f44dbb4d-7f7a-4854-8a21-978158d71fe5-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003614664077758789 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 14, number of remaining anomalous nodes is 10341
+Debug: seed node is fcffd937-f9b2-49b6-b63a-e89650930b08-file
+Constructed a subgraph with 769 nodes and 1238 edges
+The traverse time is:  0.019573688507080078 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 15, number of remaining anomalous nodes is 9573
+Debug: seed node is df3b05e9-3493-4524-9566-e64f159d5bc9-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0046007633209228516 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 16, number of remaining anomalous nodes is 9573
+Debug: seed node is 01252ae4-2827-4ca1-9fb1-aca67a904ece-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005264759063720703 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 17, number of remaining anomalous nodes is 9573
+Debug: seed node is 01db644f-7c9a-4647-abfa-89f307d810e1-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0037288665771484375 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 18, number of remaining anomalous nodes is 9573
+Debug: seed node is 028afea9-85a6-4525-a77c-6e96a4b81429-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0035643577575683594 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 19, number of remaining anomalous nodes is 9573
+Debug: seed node is 02ccec81-8ebd-47f4-9ecf-9575effa6969-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0037953853607177734 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 20, number of remaining anomalous nodes is 9573
+Debug: seed node is 03301db4-a901-4eb5-be9d-ed41c394749c-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0036101341247558594 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 21, number of remaining anomalous nodes is 9573
+Debug: seed node is 05504f57-2ad2-42e4-b227-7111346bba01-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0031747817993164062 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 22, number of remaining anomalous nodes is 9573
+Debug: seed node is 09d0bbb6-ca46-43fd-871e-535febd1be06-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003206968307495117 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 23, number of remaining anomalous nodes is 9573
+Debug: seed node is 0a867f45-819f-4694-8029-4bb8f85f37fc-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003877878189086914 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 24, number of remaining anomalous nodes is 9573
+Debug: seed node is 0fdc1c41-fc43-405b-98b7-d62782b463ac-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004696369171142578 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 25, number of remaining anomalous nodes is 9573
+Debug: seed node is 10e60a86-b0eb-4d63-b96b-f0c95e858600-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0039408206939697266 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 26, number of remaining anomalous nodes is 9573
+Debug: seed node is 125681c7-b9ad-4f4c-8b76-50029f1e655e-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003734111785888672 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 27, number of remaining anomalous nodes is 9573
+Debug: seed node is 17599ebd-a5ff-4cf7-9d53-0f4fa9e422d2-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005587577819824219 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 28, number of remaining anomalous nodes is 9573
+Debug: seed node is 18bdf7a2-ed4b-4243-903f-1cff1669dabe-file
+subgraph is less than  3 nodes
+The traverse time is:  0.00426030158996582 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 29, number of remaining anomalous nodes is 9573
+Debug: seed node is c89ee82b-5eb3-4596-8d9d-53451457263d-module
+Constructed a subgraph with 56 nodes and 84 edges
+The traverse time is:  0.004256248474121094 seconds.
+DEBUG: number of correlated_anomalies_nodes 825
+In seed number 30, number of remaining anomalous nodes is 9518
+Debug: seed node is deec799c-b7ca-43b4-a75d-1d9f326c717c-module
+Constructed a subgraph with 107 nodes and 109 edges
+The traverse time is:  0.004797697067260742 seconds.
+DEBUG: number of correlated_anomalies_nodes 932
+In seed number 31, number of remaining anomalous nodes is 9412
+Debug: seed node is d8785634-f785-478c-adaa-466f8cc93372-module
+Constructed a subgraph with 5 nodes and 167 edges
+The traverse time is:  0.0031371116638183594 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 32, number of remaining anomalous nodes is 9408
+Debug: seed node is 262ad030-0299-4f56-821b-93da21ed10c2-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004935026168823242 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 33, number of remaining anomalous nodes is 9408
+Debug: seed node is 30438e2c-e8e8-4df8-a7be-d32daecb5b61-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004024505615234375 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 34, number of remaining anomalous nodes is 9408
+Debug: seed node is 34e621ab-7ed1-4c1e-96ca-3d0306a51d9d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0033795833587646484 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 35, number of remaining anomalous nodes is 9408
+Debug: seed node is af3e3f46-24a6-44a8-9f74-b8b735865402-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0030989646911621094 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 36, number of remaining anomalous nodes is 9408
+Debug: seed node is eda97392-a44d-470d-9a62-a6a4d5c019e7-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003136873245239258 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 37, number of remaining anomalous nodes is 9408
+Debug: seed node is 9ef4333c-a08c-42b6-8611-d466de142f5d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004562854766845703 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 38, number of remaining anomalous nodes is 9408
+Debug: seed node is 15e4f97e-da0d-4277-a944-c5d0fd662cca-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004053831100463867 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 39, number of remaining anomalous nodes is 9408
+Debug: seed node is b65fba8b-4b84-47dc-abbc-5e250a4ff219-module
+Constructed a subgraph with 3 nodes and 26 edges
+The traverse time is:  0.004475593566894531 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 40, number of remaining anomalous nodes is 9407
+Debug: seed node is 217b6bcf-dcac-4c8c-94c1-b962409af058-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0038061141967773438 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 41, number of remaining anomalous nodes is 9407
+Debug: seed node is 901eaaa1-a86e-4663-a7a0-38b3940061b7-module
+Constructed a subgraph with 9 nodes and 9 edges
+The traverse time is:  0.00500178337097168 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 42, number of remaining anomalous nodes is 9400
+Debug: seed node is 044f7c08-78f5-4c9d-a957-d9aeaf902910-module
+subgraph is less than  3 nodes
+The traverse time is:  0.009295940399169922 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 43, number of remaining anomalous nodes is 9400
+Debug: seed node is 252b4aef-fcd7-434f-bbde-f92604b2c151-module
+Constructed a subgraph with 22 nodes and 21 edges
+The traverse time is:  0.0037000179290771484 seconds.
+DEBUG: number of correlated_anomalies_nodes 968
+In seed number 44, number of remaining anomalous nodes is 9379
+Debug: seed node is 7c30326d-eead-45fc-b098-683ea9e13001-flow
+Constructed a subgraph with 17 nodes and 16 edges
+The traverse time is:  0.0031714439392089844 seconds.
+DEBUG: number of correlated_anomalies_nodes 985
+In seed number 45, number of remaining anomalous nodes is 9362
+Debug: seed node is 63028e08-b3e3-4021-ad12-ba11b64b1a76-flow
+Constructed a subgraph with 12 nodes and 22 edges
+The traverse time is:  0.004590272903442383 seconds.
+DEBUG: number of correlated_anomalies_nodes 997
+In seed number 46, number of remaining anomalous nodes is 9352
+Debug: seed node is 42a52f8d-86f0-4802-86a7-e3505a8d3e4e-flow
+Constructed a subgraph with 437 nodes and 526 edges
+The traverse time is:  0.012085676193237305 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 47, number of remaining anomalous nodes is 8915
+Debug: seed node is 9a0ab86e-8a43-457a-ae5f-9f2e76f13f42-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.005992889404296875 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 48, number of remaining anomalous nodes is 8915
+Debug: seed node is 2c2ffcc2-2ab3-4caf-8015-3f0ee6df6847-flow
+Constructed a subgraph with 417 nodes and 551 edges
+The traverse time is:  0.013345003128051758 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 49, number of remaining anomalous nodes is 8498
+Debug: seed node is f797803f-5525-46fc-a17d-532b4d1716c0-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.005971193313598633 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 50, number of remaining anomalous nodes is 8498
+Debug: seed node is 42afc180-fd30-42ea-9902-057b73296d14-flow
+Constructed a subgraph with 181 nodes and 342 edges
+The traverse time is:  0.007463932037353516 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 51, number of remaining anomalous nodes is 8318
+Debug: seed node is 656c0748-9ac2-4cec-9cb1-4d50c8973c22-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004736661911010742 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 52, number of remaining anomalous nodes is 8318
+Debug: seed node is d78fed26-41bb-4f29-b838-a399c39da2d6-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004683017730712891 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 53, number of remaining anomalous nodes is 8318
+Debug: seed node is 82a9d235-5f3c-4c11-a4a4-6a5133f88892-flow
+Constructed a subgraph with 4 nodes and 6 edges
+The traverse time is:  0.005593776702880859 seconds.
+DEBUG: number of correlated_anomalies_nodes 2036
+In seed number 54, number of remaining anomalous nodes is 8315
+Debug: seed node is a42e8c54-3406-4569-a83d-f1c21ed0f012-flow
+Constructed a subgraph with 3 nodes and 322 edges
+The traverse time is:  0.005767822265625 seconds.
+DEBUG: number of correlated_anomalies_nodes 2037
+In seed number 55, number of remaining anomalous nodes is 8314
+Debug: seed node is 2dacfcf6-0d09-42b6-9a42-9a7cd611ecbb-flow
+Constructed a subgraph with 3 nodes and 5 edges
+The traverse time is:  0.004091024398803711 seconds.
+DEBUG: number of correlated_anomalies_nodes 2040
+In seed number 56, number of remaining anomalous nodes is 8312
+Debug: seed node is 704c241b-a024-4f2b-a1f2-4ab18199cd56-flow
+Constructed a subgraph with 5 nodes and 239 edges
+The traverse time is:  0.004832029342651367 seconds.
+DEBUG: number of correlated_anomalies_nodes 2044
+In seed number 57, number of remaining anomalous nodes is 8309
+Debug: seed node is 7d9e1e23-5bdb-42dc-9ee3-9d464cc38f27-flow
+Constructed a subgraph with 105 nodes and 497 edges
+The traverse time is:  0.006126880645751953 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 58, number of remaining anomalous nodes is 8205
+Debug: seed node is 579c4101-5eb7-4f19-a0cd-12ac25d134ec-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.005125522613525391 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 59, number of remaining anomalous nodes is 8205
+The total traverse time is:  0.675640344619751 seconds.
+Number of subgraphs before removing duplication 17
+Number of removed duplicated subgraphs is 0
+Number of constructed subgraphs: 17
+Number of correlated anomalies nodes: 2136
+Number of disconnected nodes 8205
+--------------------------------------
+subgraph 0 actions are between: 2019-09-25 13:42:32  and  2019-09-25 14:00:46
+Number of Nodes: 769 , Number of edges: 1238
+--------------------------------------
+subgraph 1 actions are between: 2019-09-25 09:19:41  and  2019-09-25 10:39:42
+Number of Nodes: 56 , Number of edges: 84
+The subgraph has 1 actions (0.012%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 2 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:22:11
+Number of Nodes: 107 , Number of edges: 109
+--------------------------------------
+subgraph 3 actions are between: 2019-09-25 11:20:54  and  2019-09-25 14:00:32
+Number of Nodes: 5 , Number of edges: 167
+--------------------------------------
+subgraph 4 actions are between: 2019-09-25 13:42:39  and  2019-09-25 14:00:46
+Number of Nodes: 3 , Number of edges: 26
+--------------------------------------
+subgraph 5 actions are between: 2019-09-25 13:43:46  and  2019-09-25 14:23:05
+Number of Nodes: 9 , Number of edges: 9
+--------------------------------------
+subgraph 6 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:27:58
+Number of Nodes: 22 , Number of edges: 21
+--------------------------------------
+subgraph 7 actions are between: 2019-09-25 09:18:26  and  2019-09-25 09:18:37
+Number of Nodes: 17 , Number of edges: 16
+The subgraph has 16 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 8 actions are between: 2019-09-25 09:06:00  and  2019-09-25 12:29:00
+Number of Nodes: 12 , Number of edges: 22
+The subgraph has 12 actions (0.545%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 9 actions are between: 2019-09-25 09:19:57  and  2019-09-25 09:20:57
+Number of Nodes: 437 , Number of edges: 526
+The subgraph has 526 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 10 actions are between: 2019-09-25 13:43:48  and  2019-09-25 14:00:31
+Number of Nodes: 417 , Number of edges: 551
+--------------------------------------
+subgraph 11 actions are between: 2019-09-25 13:42:44  and  2019-09-25 14:00:25
+Number of Nodes: 181 , Number of edges: 342
+--------------------------------------
+subgraph 12 actions are between: 2019-09-25 11:06:46  and  2019-09-25 11:06:51
+Number of Nodes: 4 , Number of edges: 6
+--------------------------------------
+subgraph 13 actions are between: 2019-09-25 11:20:55  and  2019-09-25 14:00:32
+Number of Nodes: 3 , Number of edges: 322
+--------------------------------------
+subgraph 14 actions are between: 2019-09-25 10:50:29  and  2019-09-25 10:50:33
+Number of Nodes: 3 , Number of edges: 5
+--------------------------------------
+subgraph 15 actions are between: 2019-09-25 10:29:15  and  2019-09-25 14:00:29
+Number of Nodes: 5 , Number of edges: 239
+--------------------------------------
+subgraph 16 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:38:02
+Number of Nodes: 105 , Number of edges: 497
+----------------------------------------
+
+Total Number of Predicted Anomalies Nodes in correlated subgraphs 2136
+Total Number of Predicted Anomalies, Labeled Malicious Nodes in correlated subgraphs 6
+Total Number of Predicted Anomalies, Labeled Benign Nodes in correlated subgraphs 2130
+
+Total Number of Predicted Normal Nodes in correlated subgraphs 13
+Total Number of Predicted Normal, Labeled Malicious Nodes in correlated subgraphs 0
+Total Number of Predicted Normal, Labeled Benign Nodes in correlated subgraphs 13
+       number_of_nodes  number_of_edges  subgraph_anomaly_score
+count        17.000000        17.000000               17.000000
+mean        126.764706       245.882353               66.981567
+std         215.421543       321.979790              152.634395
+min           3.000000         5.000000                0.985652
+25%           5.000000        21.000000                2.301096
+50%          17.000000       109.000000               15.706270
+75%         107.000000       342.000000               52.795118
+max         769.000000      1238.000000              635.436354
+Evaluate Node anomaly detection after subgraph construction (with all anomalous subgraphs) 
+Evaluate with abnormality level: Moderate
+evaluate with anomalous subgraphs that has ['Moderate', 'Significant', 'Critical'] severity levels 
+Number of subgraphs is  9
+
+*******************************************
+TP: 131, FP: 17, FN: 39, TN: 153946
+Precision: 0.885, Recall: 0.771, Fscore: 0.824
+MCC: 0.826
+Computed related nodes in  17.037200450897217
+
+*******************************************
+The subgraph construction time is:  62.63821077346802 seconds.
+The subgraph detection time is:  62.914738178253174 seconds.
+None
+Memory usage (ru_maxrss) :  2480.27734375  MB
+Memory usage (psutil) :  2165.265625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  9.375
+used virtual memory GB: 2.422863006591797  percent 31.9
+Check IOCs in disconnected anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Check IOCs in anomalies nodes correlated into subgraphs
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+investigating subgraph:  0
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  1
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  2
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  3
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  4
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  5
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  6
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  7
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  8
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  9
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  10
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  11
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  12
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  13
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  14
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  15
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  16
+The subgraph doesn't cover any attack IOCs
+Number of covered IOCs correlated into subgraphs : 1
+Covered IOCs in all constructed subgraphs {'53.192.68.50'}
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn    fp    fn       tpr      fpr       mcc  subgraph_detection_time  memory_usage_mb
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0   1.0   1.0  1.000000  1.00000  1.000000                 1.000000         1.000000
+mean   0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+std         NaN        NaN       NaN        NaN    NaN       NaN   NaN   NaN       NaN      NaN       NaN                      NaN              NaN
+min    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+25%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+50%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+75%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+max    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                62.914738      2480.277344
+Total time:  115.22799229621887 seconds.
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Check Covered IOCs in all dataset nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=10.627557, ru_stime=3.111984, ru_maxrss=899904, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=275709, ru_majflt=1209, ru_nswap=0, ru_inblock=429608, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47990, ru_nivcsw=115)
+DEBUG: Number of testing cases  154133
+DEBUG:  {'FILE': 0, 'FLOW': 1, 'MODULE': 2, 'PROCESS': 3, 'REGISTRY': 4, 'TASK': 5, 'THREAD': 6, ('PROCESS', 'ADD', 'REGISTRY'): 0, ('PROCESS', 'CREATE', 'FILE'): 1, ('PROCESS', 'CREATE', 'PROCESS'): 2, ('PROCESS', 'CREATE', 'TASK'): 3, ('PROCESS', 'CREATE', 'THREAD'): 4, ('PROCESS', 'DELETE', 'FILE'): 5, ('PROCESS', 'DELETE', 'TASK'): 6, ('PROCESS', 'EDIT', 'REGISTRY'): 7, ('PROCESS', 'LOAD', 'MODULE'): 8, ('PROCESS', 'MESSAGE_INBOUND', 'FLOW'): 9, ('PROCESS', 'MESSAGE_OUTBOUND', 'FLOW'): 10, ('PROCESS', 'MODIFY', 'FILE'): 11, ('PROCESS', 'MODIFY', 'TASK'): 12, ('PROCESS', 'OPEN', 'PROCESS'): 13, ('PROCESS', 'OPEN_INBOUND', 'FLOW'): 14, ('PROCESS', 'READ', 'FILE'): 15, ('PROCESS', 'REMOTE_CREATE', 'THREAD'): 16, ('PROCESS', 'REMOVE', 'REGISTRY'): 17, ('PROCESS', 'RENAME', 'FILE'): 18, ('PROCESS', 'START', 'TASK'): 19, ('PROCESS', 'START_INBOUND', 'FLOW'): 20, ('PROCESS', 'START_OUTBOUND', 'FLOW'): 21, ('PROCESS', 'TERMINATE', 'PROCESS'): 22, ('PROCESS', 'TERMINATE', 'THREAD'): 23, ('PROCESS', 'WRITE', 'FILE'): 24, ('REGISTRY', 'inv_ADD', 'PROCESS'): 25, ('FILE', 'inv_CREATE', 'PROCESS'): 26, ('PROCESS', 'inv_CREATE', 'PROCESS'): 27, ('TASK', 'inv_CREATE', 'PROCESS'): 28, ('THREAD', 'inv_CREATE', 'PROCESS'): 29, ('FILE', 'inv_DELETE', 'PROCESS'): 30, ('TASK', 'inv_DELETE', 'PROCESS'): 31, ('REGISTRY', 'inv_EDIT', 'PROCESS'): 32, ('MODULE', 'inv_LOAD', 'PROCESS'): 33, ('FLOW', 'inv_MESSAGE_INBOUND', 'PROCESS'): 34, ('FLOW', 'inv_MESSAGE_OUTBOUND', 'PROCESS'): 35, ('FILE', 'inv_MODIFY', 'PROCESS'): 36, ('TASK', 'inv_MODIFY', 'PROCESS'): 37, ('PROCESS', 'inv_OPEN', 'PROCESS'): 38, ('FLOW', 'inv_OPEN_INBOUND', 'PROCESS'): 39, ('FILE', 'inv_READ', 'PROCESS'): 40, ('THREAD', 'inv_REMOTE_CREATE', 'PROCESS'): 41, ('REGISTRY', 'inv_REMOVE', 'PROCESS'): 42, ('FILE', 'inv_RENAME', 'PROCESS'): 43, ('TASK', 'inv_START', 'PROCESS'): 44, ('FLOW', 'inv_START_INBOUND', 'PROCESS'): 45, ('FLOW', 'inv_START_OUTBOUND', 'PROCESS'): 46, ('PROCESS', 'inv_TERMINATE', 'PROCESS'): 47, ('THREAD', 'inv_TERMINATE', 'PROCESS'): 48, ('FILE', 'inv_WRITE', 'PROCESS'): 49}
+DEBUG: edge_index stats tensor(9914679469400) tensor(0) tensor(720396)
+******************************************
+Run number: 0
+Seed:  360
+Number of anomalies nodes:  10341
+malicious nodes per node type: node_type
+FLOW       98
+FILE       43
+MODULE     22
+PROCESS     7
+Name: count, dtype: int64
+Number of benign nodes predicted anomalies:  10303
+Number of malicious nodes predicted anomalies:  38
+Number of nodes labelled malicious:  170
+Check Covered IOCs in all raised anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Number of inserted anomalies nodes: 10341
+Number of nodes with attributes 16858
+Total number of triples before dropping node attributes 394019
+Total number of triples after dropping node attributes 394019
+Total number of triples before dropping duplicated actions (within one second) 394019
+Total number of triples after dropping duplicated actions (within one second) 362685
+Number of nodes in queried subgraph object: 19019
+Number of edges in queried subgraph object: 362685
+The subgraph query time is:  73.97030186653137 seconds.
+Number of initially disconnected nodes nodes: 0
+Number of initially correlated nodes: 10341
+Total number of MODULE nodes is 2389 
+Number of seed nodes for   MODULE is 15
+Total number of PROCESS nodes is 296 
+Number of seed nodes for   PROCESS is 15
+Total number of FLOW nodes is 2171 
+Number of seed nodes for   FLOW is 15
+Total number of FILE nodes is 5281 
+Number of seed nodes for   FILE is 15
+Total Number of seed nodes: 60
+Debug: seed node is bf78bcd8-4b44-459a-b655-87fb40916a87-process
+subgraph is less than  3 nodes
+The traverse time is:  0.00507354736328125 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 0, number of remaining anomalous nodes is 10341
+Debug: seed node is 94069d7f-bc7a-414b-a448-a532dd605a42-process
+subgraph is less than  3 nodes
+The traverse time is:  0.00477147102355957 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 1, number of remaining anomalous nodes is 10341
+Debug: seed node is 63b990c1-6b8a-4695-9e3d-8c7c9f0e02ae-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003626585006713867 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 2, number of remaining anomalous nodes is 10341
+Debug: seed node is 0e980426-0276-49b0-8982-5284ab43e473-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0024313926696777344 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 3, number of remaining anomalous nodes is 10341
+Debug: seed node is 125a3b27-9f61-4650-b019-01899997af78-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0024709701538085938 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 4, number of remaining anomalous nodes is 10341
+Debug: seed node is 2c092e10-84d3-4755-bb26-08557e182eeb-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0038568973541259766 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 5, number of remaining anomalous nodes is 10341
+Debug: seed node is 2ece20b1-1458-4a25-89c5-7f53fef46853-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004049777984619141 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 6, number of remaining anomalous nodes is 10341
+Debug: seed node is 4402d5fa-9233-4b10-bae2-c4c0f90556d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0032351016998291016 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 7, number of remaining anomalous nodes is 10341
+Debug: seed node is 53a9c611-bbd6-43ae-aa00-046a72d59cb8-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004551887512207031 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 8, number of remaining anomalous nodes is 10341
+Debug: seed node is 7b8a7fc0-789c-406a-a5e3-7c053e063bfc-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004560708999633789 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 9, number of remaining anomalous nodes is 10341
+Debug: seed node is b91b7933-fa21-4c15-a452-37d9e0348a44-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003919363021850586 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 10, number of remaining anomalous nodes is 10341
+Debug: seed node is c4f80ddc-7d96-4602-ac54-a7285d3086d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003950595855712891 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 11, number of remaining anomalous nodes is 10341
+Debug: seed node is cfd9370a-342c-487f-95e8-963f10cc7fd1-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003478527069091797 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 12, number of remaining anomalous nodes is 10341
+Debug: seed node is e0008223-ea2a-4cec-83b1-a448969ee998-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0034275054931640625 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 13, number of remaining anomalous nodes is 10341
+Debug: seed node is f44dbb4d-7f7a-4854-8a21-978158d71fe5-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004167079925537109 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 14, number of remaining anomalous nodes is 10341
+Debug: seed node is fcffd937-f9b2-49b6-b63a-e89650930b08-file
+Constructed a subgraph with 769 nodes and 1238 edges
+The traverse time is:  0.02085280418395996 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 15, number of remaining anomalous nodes is 9573
+Debug: seed node is df3b05e9-3493-4524-9566-e64f159d5bc9-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005417823791503906 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 16, number of remaining anomalous nodes is 9573
+Debug: seed node is 01252ae4-2827-4ca1-9fb1-aca67a904ece-file
+subgraph is less than  3 nodes
+The traverse time is:  0.00577235221862793 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 17, number of remaining anomalous nodes is 9573
+Debug: seed node is 01db644f-7c9a-4647-abfa-89f307d810e1-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005332231521606445 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 18, number of remaining anomalous nodes is 9573
+Debug: seed node is 028afea9-85a6-4525-a77c-6e96a4b81429-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005445003509521484 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 19, number of remaining anomalous nodes is 9573
+Debug: seed node is 02ccec81-8ebd-47f4-9ecf-9575effa6969-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005078315734863281 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 20, number of remaining anomalous nodes is 9573
+Debug: seed node is 03301db4-a901-4eb5-be9d-ed41c394749c-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0039942264556884766 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 21, number of remaining anomalous nodes is 9573
+Debug: seed node is 05504f57-2ad2-42e4-b227-7111346bba01-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0046613216400146484 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 22, number of remaining anomalous nodes is 9573
+Debug: seed node is 09d0bbb6-ca46-43fd-871e-535febd1be06-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0045735836029052734 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 23, number of remaining anomalous nodes is 9573
+Debug: seed node is 0a867f45-819f-4694-8029-4bb8f85f37fc-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004370212554931641 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 24, number of remaining anomalous nodes is 9573
+Debug: seed node is 0fdc1c41-fc43-405b-98b7-d62782b463ac-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003989458084106445 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 25, number of remaining anomalous nodes is 9573
+Debug: seed node is 10e60a86-b0eb-4d63-b96b-f0c95e858600-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004567146301269531 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 26, number of remaining anomalous nodes is 9573
+Debug: seed node is 125681c7-b9ad-4f4c-8b76-50029f1e655e-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0044171810150146484 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 27, number of remaining anomalous nodes is 9573
+Debug: seed node is 17599ebd-a5ff-4cf7-9d53-0f4fa9e422d2-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0047321319580078125 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 28, number of remaining anomalous nodes is 9573
+Debug: seed node is 18bdf7a2-ed4b-4243-903f-1cff1669dabe-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004976749420166016 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 29, number of remaining anomalous nodes is 9573
+Debug: seed node is c89ee82b-5eb3-4596-8d9d-53451457263d-module
+Constructed a subgraph with 56 nodes and 84 edges
+The traverse time is:  0.00413823127746582 seconds.
+DEBUG: number of correlated_anomalies_nodes 825
+In seed number 30, number of remaining anomalous nodes is 9518
+Debug: seed node is deec799c-b7ca-43b4-a75d-1d9f326c717c-module
+Constructed a subgraph with 107 nodes and 109 edges
+The traverse time is:  0.0047607421875 seconds.
+DEBUG: number of correlated_anomalies_nodes 932
+In seed number 31, number of remaining anomalous nodes is 9412
+Debug: seed node is d8785634-f785-478c-adaa-466f8cc93372-module
+Constructed a subgraph with 5 nodes and 167 edges
+The traverse time is:  0.003551483154296875 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 32, number of remaining anomalous nodes is 9408
+Debug: seed node is 262ad030-0299-4f56-821b-93da21ed10c2-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0046808719635009766 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 33, number of remaining anomalous nodes is 9408
+Debug: seed node is 30438e2c-e8e8-4df8-a7be-d32daecb5b61-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004706144332885742 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 34, number of remaining anomalous nodes is 9408
+Debug: seed node is 34e621ab-7ed1-4c1e-96ca-3d0306a51d9d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004409074783325195 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 35, number of remaining anomalous nodes is 9408
+Debug: seed node is af3e3f46-24a6-44a8-9f74-b8b735865402-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003658294677734375 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 36, number of remaining anomalous nodes is 9408
+Debug: seed node is eda97392-a44d-470d-9a62-a6a4d5c019e7-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004609584808349609 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 37, number of remaining anomalous nodes is 9408
+Debug: seed node is 9ef4333c-a08c-42b6-8611-d466de142f5d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.005978107452392578 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 38, number of remaining anomalous nodes is 9408
+Debug: seed node is 15e4f97e-da0d-4277-a944-c5d0fd662cca-module
+subgraph is less than  3 nodes
+The traverse time is:  0.005210161209106445 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 39, number of remaining anomalous nodes is 9408
+Debug: seed node is b65fba8b-4b84-47dc-abbc-5e250a4ff219-module
+Constructed a subgraph with 3 nodes and 26 edges
+The traverse time is:  0.007054567337036133 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 40, number of remaining anomalous nodes is 9407
+Debug: seed node is 217b6bcf-dcac-4c8c-94c1-b962409af058-module
+subgraph is less than  3 nodes
+The traverse time is:  0.009713411331176758 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 41, number of remaining anomalous nodes is 9407
+Debug: seed node is 901eaaa1-a86e-4663-a7a0-38b3940061b7-module
+Constructed a subgraph with 9 nodes and 9 edges
+The traverse time is:  0.008701086044311523 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 42, number of remaining anomalous nodes is 9400
+Debug: seed node is 044f7c08-78f5-4c9d-a957-d9aeaf902910-module
+subgraph is less than  3 nodes
+The traverse time is:  0.006232023239135742 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 43, number of remaining anomalous nodes is 9400
+Debug: seed node is 252b4aef-fcd7-434f-bbde-f92604b2c151-module
+Constructed a subgraph with 22 nodes and 21 edges
+The traverse time is:  0.0028450489044189453 seconds.
+DEBUG: number of correlated_anomalies_nodes 968
+In seed number 44, number of remaining anomalous nodes is 9379
+Debug: seed node is 7c30326d-eead-45fc-b098-683ea9e13001-flow
+Constructed a subgraph with 17 nodes and 16 edges
+The traverse time is:  0.002167940139770508 seconds.
+DEBUG: number of correlated_anomalies_nodes 985
+In seed number 45, number of remaining anomalous nodes is 9362
+Debug: seed node is 63028e08-b3e3-4021-ad12-ba11b64b1a76-flow
+Constructed a subgraph with 12 nodes and 22 edges
+The traverse time is:  0.002696990966796875 seconds.
+DEBUG: number of correlated_anomalies_nodes 997
+In seed number 46, number of remaining anomalous nodes is 9352
+Debug: seed node is 42a52f8d-86f0-4802-86a7-e3505a8d3e4e-flow
+Constructed a subgraph with 437 nodes and 526 edges
+The traverse time is:  0.0075299739837646484 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 47, number of remaining anomalous nodes is 8915
+Debug: seed node is 9a0ab86e-8a43-457a-ae5f-9f2e76f13f42-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.002415180206298828 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 48, number of remaining anomalous nodes is 8915
+Debug: seed node is 2c2ffcc2-2ab3-4caf-8015-3f0ee6df6847-flow
+Constructed a subgraph with 417 nodes and 551 edges
+The traverse time is:  0.008051395416259766 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 49, number of remaining anomalous nodes is 8498
+Debug: seed node is f797803f-5525-46fc-a17d-532b4d1716c0-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004113912582397461 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 50, number of remaining anomalous nodes is 8498
+Debug: seed node is 42afc180-fd30-42ea-9902-057b73296d14-flow
+Constructed a subgraph with 181 nodes and 342 edges
+The traverse time is:  0.0047338008880615234 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 51, number of remaining anomalous nodes is 8318
+Debug: seed node is 656c0748-9ac2-4cec-9cb1-4d50c8973c22-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.0027053356170654297 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 52, number of remaining anomalous nodes is 8318
+Debug: seed node is d78fed26-41bb-4f29-b838-a399c39da2d6-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.003178119659423828 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 53, number of remaining anomalous nodes is 8318
+Debug: seed node is 82a9d235-5f3c-4c11-a4a4-6a5133f88892-flow
+Constructed a subgraph with 4 nodes and 6 edges
+The traverse time is:  0.005039215087890625 seconds.
+DEBUG: number of correlated_anomalies_nodes 2036
+In seed number 54, number of remaining anomalous nodes is 8315
+Debug: seed node is a42e8c54-3406-4569-a83d-f1c21ed0f012-flow
+Constructed a subgraph with 3 nodes and 322 edges
+The traverse time is:  0.005160093307495117 seconds.
+DEBUG: number of correlated_anomalies_nodes 2037
+In seed number 55, number of remaining anomalous nodes is 8314
+Debug: seed node is 2dacfcf6-0d09-42b6-9a42-9a7cd611ecbb-flow
+Constructed a subgraph with 3 nodes and 5 edges
+The traverse time is:  0.003951072692871094 seconds.
+DEBUG: number of correlated_anomalies_nodes 2040
+In seed number 56, number of remaining anomalous nodes is 8312
+Debug: seed node is 704c241b-a024-4f2b-a1f2-4ab18199cd56-flow
+Constructed a subgraph with 5 nodes and 239 edges
+The traverse time is:  0.0049207210540771484 seconds.
+DEBUG: number of correlated_anomalies_nodes 2044
+In seed number 57, number of remaining anomalous nodes is 8309
+Debug: seed node is 7d9e1e23-5bdb-42dc-9ee3-9d464cc38f27-flow
+Constructed a subgraph with 105 nodes and 497 edges
+The traverse time is:  0.006812572479248047 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 58, number of remaining anomalous nodes is 8205
+Debug: seed node is 579c4101-5eb7-4f19-a0cd-12ac25d134ec-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004752635955810547 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 59, number of remaining anomalous nodes is 8205
+The total traverse time is:  0.6979529857635498 seconds.
+Number of subgraphs before removing duplication 17
+Number of removed duplicated subgraphs is 0
+Number of constructed subgraphs: 17
+Number of correlated anomalies nodes: 2136
+Number of disconnected nodes 8205
+--------------------------------------
+subgraph 0 actions are between: 2019-09-25 13:42:32  and  2019-09-25 14:00:46
+Number of Nodes: 769 , Number of edges: 1238
+--------------------------------------
+subgraph 1 actions are between: 2019-09-25 09:19:41  and  2019-09-25 10:39:42
+Number of Nodes: 56 , Number of edges: 84
+The subgraph has 1 actions (0.012%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 2 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:22:11
+Number of Nodes: 107 , Number of edges: 109
+--------------------------------------
+subgraph 3 actions are between: 2019-09-25 11:20:54  and  2019-09-25 14:00:32
+Number of Nodes: 5 , Number of edges: 167
+--------------------------------------
+subgraph 4 actions are between: 2019-09-25 13:42:39  and  2019-09-25 14:00:46
+Number of Nodes: 3 , Number of edges: 26
+--------------------------------------
+subgraph 5 actions are between: 2019-09-25 13:43:46  and  2019-09-25 14:23:05
+Number of Nodes: 9 , Number of edges: 9
+--------------------------------------
+subgraph 6 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:27:58
+Number of Nodes: 22 , Number of edges: 21
+--------------------------------------
+subgraph 7 actions are between: 2019-09-25 09:18:26  and  2019-09-25 09:18:37
+Number of Nodes: 17 , Number of edges: 16
+The subgraph has 16 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 8 actions are between: 2019-09-25 09:06:00  and  2019-09-25 12:29:00
+Number of Nodes: 12 , Number of edges: 22
+The subgraph has 12 actions (0.545%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 9 actions are between: 2019-09-25 09:19:57  and  2019-09-25 09:20:57
+Number of Nodes: 437 , Number of edges: 526
+The subgraph has 526 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 10 actions are between: 2019-09-25 13:43:48  and  2019-09-25 14:00:31
+Number of Nodes: 417 , Number of edges: 551
+--------------------------------------
+subgraph 11 actions are between: 2019-09-25 13:42:44  and  2019-09-25 14:00:25
+Number of Nodes: 181 , Number of edges: 342
+--------------------------------------
+subgraph 12 actions are between: 2019-09-25 11:06:46  and  2019-09-25 11:06:51
+Number of Nodes: 4 , Number of edges: 6
+--------------------------------------
+subgraph 13 actions are between: 2019-09-25 11:20:55  and  2019-09-25 14:00:32
+Number of Nodes: 3 , Number of edges: 322
+--------------------------------------
+subgraph 14 actions are between: 2019-09-25 10:50:29  and  2019-09-25 10:50:33
+Number of Nodes: 3 , Number of edges: 5
+--------------------------------------
+subgraph 15 actions are between: 2019-09-25 10:29:15  and  2019-09-25 14:00:29
+Number of Nodes: 5 , Number of edges: 239
+--------------------------------------
+subgraph 16 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:38:02
+Number of Nodes: 105 , Number of edges: 497
+----------------------------------------
+
+Total Number of Predicted Anomalies Nodes in correlated subgraphs 2136
+Total Number of Predicted Anomalies, Labeled Malicious Nodes in correlated subgraphs 6
+Total Number of Predicted Anomalies, Labeled Benign Nodes in correlated subgraphs 2130
+
+Total Number of Predicted Normal Nodes in correlated subgraphs 13
+Total Number of Predicted Normal, Labeled Malicious Nodes in correlated subgraphs 0
+Total Number of Predicted Normal, Labeled Benign Nodes in correlated subgraphs 13
+       number_of_nodes  number_of_edges  subgraph_anomaly_score
+count        17.000000        17.000000               17.000000
+mean        126.764706       245.882353               66.981567
+std         215.421543       321.979790              152.634395
+min           3.000000         5.000000                0.985652
+25%           5.000000        21.000000                2.301096
+50%          17.000000       109.000000               15.706270
+75%         107.000000       342.000000               52.795118
+max         769.000000      1238.000000              635.436354
+Evaluate Node anomaly detection after subgraph construction (with all anomalous subgraphs) 
+Evaluate with abnormality level: Moderate
+evaluate with anomalous subgraphs that has ['Moderate', 'Significant', 'Critical'] severity levels 
+Number of subgraphs is  9
+
+*******************************************
+TP: 131, FP: 17, FN: 39, TN: 153946
+Precision: 0.885, Recall: 0.771, Fscore: 0.824
+MCC: 0.826
+Computed related nodes in  22.34180212020874
+
+*******************************************
+The subgraph construction time is:  82.09387016296387 seconds.
+The subgraph detection time is:  82.39323163032532 seconds.
+None
+Memory usage (ru_maxrss) :  2511.31640625  MB
+Memory usage (psutil) :  2200.08203125 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  7.063802083333333
+used virtual memory GB: 2.4559326171875  percent 32.3
+Check IOCs in disconnected anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Check IOCs in anomalies nodes correlated into subgraphs
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+investigating subgraph:  0
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  1
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  2
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  3
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  4
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  5
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  6
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  7
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  8
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  9
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  10
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  11
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  12
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  13
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  14
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  15
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  16
+The subgraph doesn't cover any attack IOCs
+Number of covered IOCs correlated into subgraphs : 1
+Covered IOCs in all constructed subgraphs {'53.192.68.50'}
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn    fp    fn       tpr      fpr       mcc  subgraph_detection_time  memory_usage_mb
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0   1.0   1.0  1.000000  1.00000  1.000000                 1.000000         1.000000
+mean   0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+std         NaN        NaN       NaN        NaN    NaN       NaN   NaN   NaN       NaN      NaN       NaN                      NaN              NaN
+min    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+25%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+50%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+75%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+max    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                82.393232      2511.316406
+Total time:  142.54606461524963 seconds.
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Check Covered IOCs in all dataset nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=10.01822, ru_stime=2.78307, ru_maxrss=900016, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=271115, ru_majflt=1205, ru_nswap=0, ru_inblock=429504, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=47923, ru_nivcsw=113)
+DEBUG: Number of testing cases  154133
+DEBUG:  {'FILE': 0, 'FLOW': 1, 'MODULE': 2, 'PROCESS': 3, 'REGISTRY': 4, 'TASK': 5, 'THREAD': 6, ('PROCESS', 'ADD', 'REGISTRY'): 0, ('PROCESS', 'CREATE', 'FILE'): 1, ('PROCESS', 'CREATE', 'PROCESS'): 2, ('PROCESS', 'CREATE', 'TASK'): 3, ('PROCESS', 'CREATE', 'THREAD'): 4, ('PROCESS', 'DELETE', 'FILE'): 5, ('PROCESS', 'DELETE', 'TASK'): 6, ('PROCESS', 'EDIT', 'REGISTRY'): 7, ('PROCESS', 'LOAD', 'MODULE'): 8, ('PROCESS', 'MESSAGE_INBOUND', 'FLOW'): 9, ('PROCESS', 'MESSAGE_OUTBOUND', 'FLOW'): 10, ('PROCESS', 'MODIFY', 'FILE'): 11, ('PROCESS', 'MODIFY', 'TASK'): 12, ('PROCESS', 'OPEN', 'PROCESS'): 13, ('PROCESS', 'OPEN_INBOUND', 'FLOW'): 14, ('PROCESS', 'READ', 'FILE'): 15, ('PROCESS', 'REMOTE_CREATE', 'THREAD'): 16, ('PROCESS', 'REMOVE', 'REGISTRY'): 17, ('PROCESS', 'RENAME', 'FILE'): 18, ('PROCESS', 'START', 'TASK'): 19, ('PROCESS', 'START_INBOUND', 'FLOW'): 20, ('PROCESS', 'START_OUTBOUND', 'FLOW'): 21, ('PROCESS', 'TERMINATE', 'PROCESS'): 22, ('PROCESS', 'TERMINATE', 'THREAD'): 23, ('PROCESS', 'WRITE', 'FILE'): 24, ('REGISTRY', 'inv_ADD', 'PROCESS'): 25, ('FILE', 'inv_CREATE', 'PROCESS'): 26, ('PROCESS', 'inv_CREATE', 'PROCESS'): 27, ('TASK', 'inv_CREATE', 'PROCESS'): 28, ('THREAD', 'inv_CREATE', 'PROCESS'): 29, ('FILE', 'inv_DELETE', 'PROCESS'): 30, ('TASK', 'inv_DELETE', 'PROCESS'): 31, ('REGISTRY', 'inv_EDIT', 'PROCESS'): 32, ('MODULE', 'inv_LOAD', 'PROCESS'): 33, ('FLOW', 'inv_MESSAGE_INBOUND', 'PROCESS'): 34, ('FLOW', 'inv_MESSAGE_OUTBOUND', 'PROCESS'): 35, ('FILE', 'inv_MODIFY', 'PROCESS'): 36, ('TASK', 'inv_MODIFY', 'PROCESS'): 37, ('PROCESS', 'inv_OPEN', 'PROCESS'): 38, ('FLOW', 'inv_OPEN_INBOUND', 'PROCESS'): 39, ('FILE', 'inv_READ', 'PROCESS'): 40, ('THREAD', 'inv_REMOTE_CREATE', 'PROCESS'): 41, ('REGISTRY', 'inv_REMOVE', 'PROCESS'): 42, ('FILE', 'inv_RENAME', 'PROCESS'): 43, ('TASK', 'inv_START', 'PROCESS'): 44, ('FLOW', 'inv_START_INBOUND', 'PROCESS'): 45, ('FLOW', 'inv_START_OUTBOUND', 'PROCESS'): 46, ('PROCESS', 'inv_TERMINATE', 'PROCESS'): 47, ('THREAD', 'inv_TERMINATE', 'PROCESS'): 48, ('FILE', 'inv_WRITE', 'PROCESS'): 49}
+DEBUG: edge_index stats tensor(9914679469400) tensor(0) tensor(720396)
+******************************************
+Run number: 0
+Seed:  360
+Number of anomalies nodes:  10341
+malicious nodes per node type: node_type
+FLOW       98
+FILE       43
+MODULE     22
+PROCESS     7
+Name: count, dtype: int64
+Number of benign nodes predicted anomalies:  10303
+Number of malicious nodes predicted anomalies:  38
+Number of nodes labelled malicious:  170
+Check Covered IOCs in all raised anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Number of inserted anomalies nodes: 10341
+Number of nodes with attributes 16858
+Total number of triples before dropping node attributes 394019
+Total number of triples after dropping node attributes 394019
+Total number of triples before dropping duplicated actions (within one second) 394019
+Total number of triples after dropping duplicated actions (within one second) 362685
+Number of nodes in queried subgraph object: 19019
+Number of edges in queried subgraph object: 362685
+The subgraph query time is:  45.76542854309082 seconds.
+Number of initially disconnected nodes nodes: 0
+Number of initially correlated nodes: 10341
+Total number of MODULE nodes is 2389 
+Number of seed nodes for   MODULE is 15
+Total number of PROCESS nodes is 296 
+Number of seed nodes for   PROCESS is 15
+Total number of FLOW nodes is 2171 
+Number of seed nodes for   FLOW is 15
+Total number of FILE nodes is 5281 
+Number of seed nodes for   FILE is 15
+Total Number of seed nodes: 60
+Debug: seed node is bf78bcd8-4b44-459a-b655-87fb40916a87-process
+subgraph is less than  3 nodes
+The traverse time is:  0.005410194396972656 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 0, number of remaining anomalous nodes is 10341
+Debug: seed node is 94069d7f-bc7a-414b-a448-a532dd605a42-process
+subgraph is less than  3 nodes
+The traverse time is:  0.00474095344543457 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 1, number of remaining anomalous nodes is 10341
+Debug: seed node is 63b990c1-6b8a-4695-9e3d-8c7c9f0e02ae-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004220485687255859 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 2, number of remaining anomalous nodes is 10341
+Debug: seed node is 0e980426-0276-49b0-8982-5284ab43e473-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004408597946166992 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 3, number of remaining anomalous nodes is 10341
+Debug: seed node is 125a3b27-9f61-4650-b019-01899997af78-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0047147274017333984 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 4, number of remaining anomalous nodes is 10341
+Debug: seed node is 2c092e10-84d3-4755-bb26-08557e182eeb-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0041849613189697266 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 5, number of remaining anomalous nodes is 10341
+Debug: seed node is 2ece20b1-1458-4a25-89c5-7f53fef46853-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003937959671020508 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 6, number of remaining anomalous nodes is 10341
+Debug: seed node is 4402d5fa-9233-4b10-bae2-c4c0f90556d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003755807876586914 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 7, number of remaining anomalous nodes is 10341
+Debug: seed node is 53a9c611-bbd6-43ae-aa00-046a72d59cb8-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004044532775878906 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 8, number of remaining anomalous nodes is 10341
+Debug: seed node is 7b8a7fc0-789c-406a-a5e3-7c053e063bfc-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003945112228393555 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 9, number of remaining anomalous nodes is 10341
+Debug: seed node is b91b7933-fa21-4c15-a452-37d9e0348a44-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004052639007568359 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 10, number of remaining anomalous nodes is 10341
+Debug: seed node is c4f80ddc-7d96-4602-ac54-a7285d3086d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0038728713989257812 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 11, number of remaining anomalous nodes is 10341
+Debug: seed node is cfd9370a-342c-487f-95e8-963f10cc7fd1-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0043375492095947266 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 12, number of remaining anomalous nodes is 10341
+Debug: seed node is e0008223-ea2a-4cec-83b1-a448969ee998-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0043430328369140625 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 13, number of remaining anomalous nodes is 10341
+Debug: seed node is f44dbb4d-7f7a-4854-8a21-978158d71fe5-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003758668899536133 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 14, number of remaining anomalous nodes is 10341
+Debug: seed node is fcffd937-f9b2-49b6-b63a-e89650930b08-file
+Constructed a subgraph with 769 nodes and 1238 edges
+The traverse time is:  0.019076824188232422 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 15, number of remaining anomalous nodes is 9573
+Debug: seed node is df3b05e9-3493-4524-9566-e64f159d5bc9-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005106925964355469 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 16, number of remaining anomalous nodes is 9573
+Debug: seed node is 01252ae4-2827-4ca1-9fb1-aca67a904ece-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005097150802612305 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 17, number of remaining anomalous nodes is 9573
+Debug: seed node is 01db644f-7c9a-4647-abfa-89f307d810e1-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004563570022583008 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 18, number of remaining anomalous nodes is 9573
+Debug: seed node is 028afea9-85a6-4525-a77c-6e96a4b81429-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0042116641998291016 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 19, number of remaining anomalous nodes is 9573
+Debug: seed node is 02ccec81-8ebd-47f4-9ecf-9575effa6969-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0045888423919677734 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 20, number of remaining anomalous nodes is 9573
+Debug: seed node is 03301db4-a901-4eb5-be9d-ed41c394749c-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005128622055053711 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 21, number of remaining anomalous nodes is 9573
+Debug: seed node is 05504f57-2ad2-42e4-b227-7111346bba01-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004782915115356445 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 22, number of remaining anomalous nodes is 9573
+Debug: seed node is 09d0bbb6-ca46-43fd-871e-535febd1be06-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0044438838958740234 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 23, number of remaining anomalous nodes is 9573
+Debug: seed node is 0a867f45-819f-4694-8029-4bb8f85f37fc-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004678487777709961 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 24, number of remaining anomalous nodes is 9573
+Debug: seed node is 0fdc1c41-fc43-405b-98b7-d62782b463ac-file
+subgraph is less than  3 nodes
+The traverse time is:  0.006049633026123047 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 25, number of remaining anomalous nodes is 9573
+Debug: seed node is 10e60a86-b0eb-4d63-b96b-f0c95e858600-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005214214324951172 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 26, number of remaining anomalous nodes is 9573
+Debug: seed node is 125681c7-b9ad-4f4c-8b76-50029f1e655e-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005738496780395508 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 27, number of remaining anomalous nodes is 9573
+Debug: seed node is 17599ebd-a5ff-4cf7-9d53-0f4fa9e422d2-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0053310394287109375 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 28, number of remaining anomalous nodes is 9573
+Debug: seed node is 18bdf7a2-ed4b-4243-903f-1cff1669dabe-file
+subgraph is less than  3 nodes
+The traverse time is:  0.00434112548828125 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 29, number of remaining anomalous nodes is 9573
+Debug: seed node is c89ee82b-5eb3-4596-8d9d-53451457263d-module
+Constructed a subgraph with 56 nodes and 84 edges
+The traverse time is:  0.003724813461303711 seconds.
+DEBUG: number of correlated_anomalies_nodes 825
+In seed number 30, number of remaining anomalous nodes is 9518
+Debug: seed node is deec799c-b7ca-43b4-a75d-1d9f326c717c-module
+Constructed a subgraph with 107 nodes and 109 edges
+The traverse time is:  0.0038602352142333984 seconds.
+DEBUG: number of correlated_anomalies_nodes 932
+In seed number 31, number of remaining anomalous nodes is 9412
+Debug: seed node is d8785634-f785-478c-adaa-466f8cc93372-module
+Constructed a subgraph with 5 nodes and 167 edges
+The traverse time is:  0.002924203872680664 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 32, number of remaining anomalous nodes is 9408
+Debug: seed node is 262ad030-0299-4f56-821b-93da21ed10c2-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0033788681030273438 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 33, number of remaining anomalous nodes is 9408
+Debug: seed node is 30438e2c-e8e8-4df8-a7be-d32daecb5b61-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004664182662963867 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 34, number of remaining anomalous nodes is 9408
+Debug: seed node is 34e621ab-7ed1-4c1e-96ca-3d0306a51d9d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0029878616333007812 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 35, number of remaining anomalous nodes is 9408
+Debug: seed node is af3e3f46-24a6-44a8-9f74-b8b735865402-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0036268234252929688 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 36, number of remaining anomalous nodes is 9408
+Debug: seed node is eda97392-a44d-470d-9a62-a6a4d5c019e7-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0038917064666748047 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 37, number of remaining anomalous nodes is 9408
+Debug: seed node is 9ef4333c-a08c-42b6-8611-d466de142f5d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0034880638122558594 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 38, number of remaining anomalous nodes is 9408
+Debug: seed node is 15e4f97e-da0d-4277-a944-c5d0fd662cca-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004318714141845703 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 39, number of remaining anomalous nodes is 9408
+Debug: seed node is b65fba8b-4b84-47dc-abbc-5e250a4ff219-module
+Constructed a subgraph with 3 nodes and 26 edges
+The traverse time is:  0.004282236099243164 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 40, number of remaining anomalous nodes is 9407
+Debug: seed node is 217b6bcf-dcac-4c8c-94c1-b962409af058-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0040433406829833984 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 41, number of remaining anomalous nodes is 9407
+Debug: seed node is 901eaaa1-a86e-4663-a7a0-38b3940061b7-module
+Constructed a subgraph with 9 nodes and 9 edges
+The traverse time is:  0.004133939743041992 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 42, number of remaining anomalous nodes is 9400
+Debug: seed node is 044f7c08-78f5-4c9d-a957-d9aeaf902910-module
+subgraph is less than  3 nodes
+The traverse time is:  0.005450725555419922 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 43, number of remaining anomalous nodes is 9400
+Debug: seed node is 252b4aef-fcd7-434f-bbde-f92604b2c151-module
+Constructed a subgraph with 22 nodes and 21 edges
+The traverse time is:  0.0026984214782714844 seconds.
+DEBUG: number of correlated_anomalies_nodes 968
+In seed number 44, number of remaining anomalous nodes is 9379
+Debug: seed node is 7c30326d-eead-45fc-b098-683ea9e13001-flow
+Constructed a subgraph with 17 nodes and 16 edges
+The traverse time is:  0.0028638839721679688 seconds.
+DEBUG: number of correlated_anomalies_nodes 985
+In seed number 45, number of remaining anomalous nodes is 9362
+Debug: seed node is 63028e08-b3e3-4021-ad12-ba11b64b1a76-flow
+Constructed a subgraph with 12 nodes and 22 edges
+The traverse time is:  0.003306150436401367 seconds.
+DEBUG: number of correlated_anomalies_nodes 997
+In seed number 46, number of remaining anomalous nodes is 9352
+Debug: seed node is 42a52f8d-86f0-4802-86a7-e3505a8d3e4e-flow
+Constructed a subgraph with 437 nodes and 526 edges
+The traverse time is:  0.007816314697265625 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 47, number of remaining anomalous nodes is 8915
+Debug: seed node is 9a0ab86e-8a43-457a-ae5f-9f2e76f13f42-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.003971576690673828 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 48, number of remaining anomalous nodes is 8915
+Debug: seed node is 2c2ffcc2-2ab3-4caf-8015-3f0ee6df6847-flow
+Constructed a subgraph with 417 nodes and 551 edges
+The traverse time is:  0.008159399032592773 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 49, number of remaining anomalous nodes is 8498
+Debug: seed node is f797803f-5525-46fc-a17d-532b4d1716c0-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004140615463256836 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 50, number of remaining anomalous nodes is 8498
+Debug: seed node is 42afc180-fd30-42ea-9902-057b73296d14-flow
+Constructed a subgraph with 181 nodes and 342 edges
+The traverse time is:  0.005158901214599609 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 51, number of remaining anomalous nodes is 8318
+Debug: seed node is 656c0748-9ac2-4cec-9cb1-4d50c8973c22-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.003735780715942383 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 52, number of remaining anomalous nodes is 8318
+Debug: seed node is d78fed26-41bb-4f29-b838-a399c39da2d6-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.00408172607421875 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 53, number of remaining anomalous nodes is 8318
+Debug: seed node is 82a9d235-5f3c-4c11-a4a4-6a5133f88892-flow
+Constructed a subgraph with 4 nodes and 6 edges
+The traverse time is:  0.004662752151489258 seconds.
+DEBUG: number of correlated_anomalies_nodes 2036
+In seed number 54, number of remaining anomalous nodes is 8315
+Debug: seed node is a42e8c54-3406-4569-a83d-f1c21ed0f012-flow
+Constructed a subgraph with 3 nodes and 322 edges
+The traverse time is:  0.004074811935424805 seconds.
+DEBUG: number of correlated_anomalies_nodes 2037
+In seed number 55, number of remaining anomalous nodes is 8314
+Debug: seed node is 2dacfcf6-0d09-42b6-9a42-9a7cd611ecbb-flow
+Constructed a subgraph with 3 nodes and 5 edges
+The traverse time is:  0.003278017044067383 seconds.
+DEBUG: number of correlated_anomalies_nodes 2040
+In seed number 56, number of remaining anomalous nodes is 8312
+Debug: seed node is 704c241b-a024-4f2b-a1f2-4ab18199cd56-flow
+Constructed a subgraph with 5 nodes and 239 edges
+The traverse time is:  0.004168987274169922 seconds.
+DEBUG: number of correlated_anomalies_nodes 2044
+In seed number 57, number of remaining anomalous nodes is 8309
+Debug: seed node is 7d9e1e23-5bdb-42dc-9ee3-9d464cc38f27-flow
+Constructed a subgraph with 105 nodes and 497 edges
+The traverse time is:  0.0051038265228271484 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 58, number of remaining anomalous nodes is 8205
+Debug: seed node is 579c4101-5eb7-4f19-a0cd-12ac25d134ec-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004337787628173828 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 59, number of remaining anomalous nodes is 8205
+The total traverse time is:  2.2349958419799805 seconds.
+Number of subgraphs before removing duplication 17
+Number of removed duplicated subgraphs is 0
+Number of constructed subgraphs: 17
+Number of correlated anomalies nodes: 2136
+Number of disconnected nodes 8205
+--------------------------------------
+subgraph 0 actions are between: 2019-09-25 13:42:32  and  2019-09-25 14:00:46
+Number of Nodes: 769 , Number of edges: 1238
+--------------------------------------
+subgraph 1 actions are between: 2019-09-25 09:19:41  and  2019-09-25 10:39:42
+Number of Nodes: 56 , Number of edges: 84
+The subgraph has 1 actions (0.012%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 2 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:22:11
+Number of Nodes: 107 , Number of edges: 109
+--------------------------------------
+subgraph 3 actions are between: 2019-09-25 11:20:54  and  2019-09-25 14:00:32
+Number of Nodes: 5 , Number of edges: 167
+--------------------------------------
+subgraph 4 actions are between: 2019-09-25 13:42:39  and  2019-09-25 14:00:46
+Number of Nodes: 3 , Number of edges: 26
+--------------------------------------
+subgraph 5 actions are between: 2019-09-25 13:43:46  and  2019-09-25 14:23:05
+Number of Nodes: 9 , Number of edges: 9
+--------------------------------------
+subgraph 6 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:27:58
+Number of Nodes: 22 , Number of edges: 21
+--------------------------------------
+subgraph 7 actions are between: 2019-09-25 09:18:26  and  2019-09-25 09:18:37
+Number of Nodes: 17 , Number of edges: 16
+The subgraph has 16 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 8 actions are between: 2019-09-25 09:06:00  and  2019-09-25 12:29:00
+Number of Nodes: 12 , Number of edges: 22
+The subgraph has 12 actions (0.545%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 9 actions are between: 2019-09-25 09:19:57  and  2019-09-25 09:20:57
+Number of Nodes: 437 , Number of edges: 526
+The subgraph has 526 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 10 actions are between: 2019-09-25 13:43:48  and  2019-09-25 14:00:31
+Number of Nodes: 417 , Number of edges: 551
+--------------------------------------
+subgraph 11 actions are between: 2019-09-25 13:42:44  and  2019-09-25 14:00:25
+Number of Nodes: 181 , Number of edges: 342
+--------------------------------------
+subgraph 12 actions are between: 2019-09-25 11:06:46  and  2019-09-25 11:06:51
+Number of Nodes: 4 , Number of edges: 6
+--------------------------------------
+subgraph 13 actions are between: 2019-09-25 11:20:55  and  2019-09-25 14:00:32
+Number of Nodes: 3 , Number of edges: 322
+--------------------------------------
+subgraph 14 actions are between: 2019-09-25 10:50:29  and  2019-09-25 10:50:33
+Number of Nodes: 3 , Number of edges: 5
+--------------------------------------
+subgraph 15 actions are between: 2019-09-25 10:29:15  and  2019-09-25 14:00:29
+Number of Nodes: 5 , Number of edges: 239
+--------------------------------------
+subgraph 16 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:38:02
+Number of Nodes: 105 , Number of edges: 497
+----------------------------------------
+
+Total Number of Predicted Anomalies Nodes in correlated subgraphs 2136
+Total Number of Predicted Anomalies, Labeled Malicious Nodes in correlated subgraphs 6
+Total Number of Predicted Anomalies, Labeled Benign Nodes in correlated subgraphs 2130
+
+Total Number of Predicted Normal Nodes in correlated subgraphs 13
+Total Number of Predicted Normal, Labeled Malicious Nodes in correlated subgraphs 0
+Total Number of Predicted Normal, Labeled Benign Nodes in correlated subgraphs 13
+       number_of_nodes  number_of_edges  subgraph_anomaly_score
+count        17.000000        17.000000               17.000000
+mean        126.764706       245.882353               66.981567
+std         215.421543       321.979790              152.634395
+min           3.000000         5.000000                0.985652
+25%           5.000000        21.000000                2.301096
+50%          17.000000       109.000000               15.706270
+75%         107.000000       342.000000               52.795118
+max         769.000000      1238.000000              635.436354
+Evaluate Node anomaly detection after subgraph construction (with all anomalous subgraphs) 
+Evaluate with abnormality level: Moderate
+evaluate with anomalous subgraphs that has ['Moderate', 'Significant', 'Critical'] severity levels 
+Number of subgraphs is  9
+
+*******************************************
+TP: 131, FP: 17, FN: 39, TN: 153946
+Precision: 0.885, Recall: 0.771, Fscore: 0.824
+MCC: 0.826
+Computed related nodes in  19.214779138565063
+
+*******************************************
+The subgraph construction time is:  54.76382374763489 seconds.
+The subgraph detection time is:  55.08822178840637 seconds.
+None
+Memory usage (ru_maxrss) :  2511.12890625  MB
+Memory usage (psutil) :  2193.5390625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  6.103515625
+used virtual memory GB: 2.4529266357421875  percent 32.3
+Check IOCs in disconnected anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Check IOCs in anomalies nodes correlated into subgraphs
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+investigating subgraph:  0
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  1
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  2
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  3
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  4
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  5
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  6
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  7
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  8
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  9
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  10
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  11
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  12
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  13
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  14
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  15
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  16
+The subgraph doesn't cover any attack IOCs
+Number of covered IOCs correlated into subgraphs : 1
+Covered IOCs in all constructed subgraphs {'53.192.68.50'}
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn    fp    fn       tpr      fpr       mcc  subgraph_detection_time  memory_usage_mb
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0   1.0   1.0  1.000000  1.00000  1.000000                 1.000000         1.000000
+mean   0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+std         NaN        NaN       NaN        NaN    NaN       NaN   NaN   NaN       NaN      NaN       NaN                      NaN              NaN
+min    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+25%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+50%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+75%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+max    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                55.088222      2511.128906
+Total time:  124.75041007995605 seconds.
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Check Covered IOCs in all dataset nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=8.270676, ru_stime=1.839344, ru_maxrss=899652, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=271015, ru_majflt=1201, ru_nswap=0, ru_inblock=429792, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=48075, ru_nivcsw=142)
+DEBUG: Number of testing cases  154133
+DEBUG:  {'FILE': 0, 'FLOW': 1, 'MODULE': 2, 'PROCESS': 3, 'REGISTRY': 4, 'TASK': 5, 'THREAD': 6, ('PROCESS', 'ADD', 'REGISTRY'): 0, ('PROCESS', 'CREATE', 'FILE'): 1, ('PROCESS', 'CREATE', 'PROCESS'): 2, ('PROCESS', 'CREATE', 'TASK'): 3, ('PROCESS', 'CREATE', 'THREAD'): 4, ('PROCESS', 'DELETE', 'FILE'): 5, ('PROCESS', 'DELETE', 'TASK'): 6, ('PROCESS', 'EDIT', 'REGISTRY'): 7, ('PROCESS', 'LOAD', 'MODULE'): 8, ('PROCESS', 'MESSAGE_INBOUND', 'FLOW'): 9, ('PROCESS', 'MESSAGE_OUTBOUND', 'FLOW'): 10, ('PROCESS', 'MODIFY', 'FILE'): 11, ('PROCESS', 'MODIFY', 'TASK'): 12, ('PROCESS', 'OPEN', 'PROCESS'): 13, ('PROCESS', 'OPEN_INBOUND', 'FLOW'): 14, ('PROCESS', 'READ', 'FILE'): 15, ('PROCESS', 'REMOTE_CREATE', 'THREAD'): 16, ('PROCESS', 'REMOVE', 'REGISTRY'): 17, ('PROCESS', 'RENAME', 'FILE'): 18, ('PROCESS', 'START', 'TASK'): 19, ('PROCESS', 'START_INBOUND', 'FLOW'): 20, ('PROCESS', 'START_OUTBOUND', 'FLOW'): 21, ('PROCESS', 'TERMINATE', 'PROCESS'): 22, ('PROCESS', 'TERMINATE', 'THREAD'): 23, ('PROCESS', 'WRITE', 'FILE'): 24, ('REGISTRY', 'inv_ADD', 'PROCESS'): 25, ('FILE', 'inv_CREATE', 'PROCESS'): 26, ('PROCESS', 'inv_CREATE', 'PROCESS'): 27, ('TASK', 'inv_CREATE', 'PROCESS'): 28, ('THREAD', 'inv_CREATE', 'PROCESS'): 29, ('FILE', 'inv_DELETE', 'PROCESS'): 30, ('TASK', 'inv_DELETE', 'PROCESS'): 31, ('REGISTRY', 'inv_EDIT', 'PROCESS'): 32, ('MODULE', 'inv_LOAD', 'PROCESS'): 33, ('FLOW', 'inv_MESSAGE_INBOUND', 'PROCESS'): 34, ('FLOW', 'inv_MESSAGE_OUTBOUND', 'PROCESS'): 35, ('FILE', 'inv_MODIFY', 'PROCESS'): 36, ('TASK', 'inv_MODIFY', 'PROCESS'): 37, ('PROCESS', 'inv_OPEN', 'PROCESS'): 38, ('FLOW', 'inv_OPEN_INBOUND', 'PROCESS'): 39, ('FILE', 'inv_READ', 'PROCESS'): 40, ('THREAD', 'inv_REMOTE_CREATE', 'PROCESS'): 41, ('REGISTRY', 'inv_REMOVE', 'PROCESS'): 42, ('FILE', 'inv_RENAME', 'PROCESS'): 43, ('TASK', 'inv_START', 'PROCESS'): 44, ('FLOW', 'inv_START_INBOUND', 'PROCESS'): 45, ('FLOW', 'inv_START_OUTBOUND', 'PROCESS'): 46, ('PROCESS', 'inv_TERMINATE', 'PROCESS'): 47, ('THREAD', 'inv_TERMINATE', 'PROCESS'): 48, ('FILE', 'inv_WRITE', 'PROCESS'): 49}
+DEBUG: edge_index stats tensor(9914679469400) tensor(0) tensor(720396)
+******************************************
+Run number: 0
+Seed:  360
+Number of anomalies nodes:  10341
+malicious nodes per node type: node_type
+FLOW       98
+FILE       43
+MODULE     22
+PROCESS     7
+Name: count, dtype: int64
+Number of benign nodes predicted anomalies:  10303
+Number of malicious nodes predicted anomalies:  38
+Number of nodes labelled malicious:  170
+Check Covered IOCs in all raised anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Number of inserted anomalies nodes: 10341
+Number of nodes with attributes 16858
+Total number of triples before dropping node attributes 394019
+Total number of triples after dropping node attributes 394019
+Total number of triples before dropping duplicated actions (within one second) 394019
+Total number of triples after dropping duplicated actions (within one second) 362685
+Number of nodes in queried subgraph object: 19019
+Number of edges in queried subgraph object: 362685
+The subgraph query time is:  48.181182622909546 seconds.
+Number of initially disconnected nodes nodes: 0
+Number of initially correlated nodes: 10341
+Total number of MODULE nodes is 2389 
+Number of seed nodes for   MODULE is 15
+Total number of PROCESS nodes is 296 
+Number of seed nodes for   PROCESS is 15
+Total number of FLOW nodes is 2171 
+Number of seed nodes for   FLOW is 15
+Total number of FILE nodes is 5281 
+Number of seed nodes for   FILE is 15
+Total Number of seed nodes: 60
+Debug: seed node is bf78bcd8-4b44-459a-b655-87fb40916a87-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004286050796508789 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 0, number of remaining anomalous nodes is 10341
+Debug: seed node is 94069d7f-bc7a-414b-a448-a532dd605a42-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003693819046020508 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 1, number of remaining anomalous nodes is 10341
+Debug: seed node is 63b990c1-6b8a-4695-9e3d-8c7c9f0e02ae-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003614664077758789 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 2, number of remaining anomalous nodes is 10341
+Debug: seed node is 0e980426-0276-49b0-8982-5284ab43e473-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003765583038330078 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 3, number of remaining anomalous nodes is 10341
+Debug: seed node is 125a3b27-9f61-4650-b019-01899997af78-process
+subgraph is less than  3 nodes
+The traverse time is:  0.004048824310302734 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 4, number of remaining anomalous nodes is 10341
+Debug: seed node is 2c092e10-84d3-4755-bb26-08557e182eeb-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003968000411987305 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 5, number of remaining anomalous nodes is 10341
+Debug: seed node is 2ece20b1-1458-4a25-89c5-7f53fef46853-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0038251876831054688 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 6, number of remaining anomalous nodes is 10341
+Debug: seed node is 4402d5fa-9233-4b10-bae2-c4c0f90556d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.00266265869140625 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 7, number of remaining anomalous nodes is 10341
+Debug: seed node is 53a9c611-bbd6-43ae-aa00-046a72d59cb8-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0029370784759521484 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 8, number of remaining anomalous nodes is 10341
+Debug: seed node is 7b8a7fc0-789c-406a-a5e3-7c053e063bfc-process
+subgraph is less than  3 nodes
+The traverse time is:  0.002774477005004883 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 9, number of remaining anomalous nodes is 10341
+Debug: seed node is b91b7933-fa21-4c15-a452-37d9e0348a44-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003630399703979492 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 10, number of remaining anomalous nodes is 10341
+Debug: seed node is c4f80ddc-7d96-4602-ac54-a7285d3086d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0034592151641845703 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 11, number of remaining anomalous nodes is 10341
+Debug: seed node is cfd9370a-342c-487f-95e8-963f10cc7fd1-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0031669139862060547 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 12, number of remaining anomalous nodes is 10341
+Debug: seed node is e0008223-ea2a-4cec-83b1-a448969ee998-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0025038719177246094 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 13, number of remaining anomalous nodes is 10341
+Debug: seed node is f44dbb4d-7f7a-4854-8a21-978158d71fe5-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0027353763580322266 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 14, number of remaining anomalous nodes is 10341
+Debug: seed node is fcffd937-f9b2-49b6-b63a-e89650930b08-file
+Constructed a subgraph with 769 nodes and 1238 edges
+The traverse time is:  0.018085956573486328 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 15, number of remaining anomalous nodes is 9573
+Debug: seed node is df3b05e9-3493-4524-9566-e64f159d5bc9-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005059957504272461 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 16, number of remaining anomalous nodes is 9573
+Debug: seed node is 01252ae4-2827-4ca1-9fb1-aca67a904ece-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004868030548095703 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 17, number of remaining anomalous nodes is 9573
+Debug: seed node is 01db644f-7c9a-4647-abfa-89f307d810e1-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004695892333984375 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 18, number of remaining anomalous nodes is 9573
+Debug: seed node is 028afea9-85a6-4525-a77c-6e96a4b81429-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004308223724365234 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 19, number of remaining anomalous nodes is 9573
+Debug: seed node is 02ccec81-8ebd-47f4-9ecf-9575effa6969-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003584146499633789 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 20, number of remaining anomalous nodes is 9573
+Debug: seed node is 03301db4-a901-4eb5-be9d-ed41c394749c-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003922224044799805 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 21, number of remaining anomalous nodes is 9573
+Debug: seed node is 05504f57-2ad2-42e4-b227-7111346bba01-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0041315555572509766 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 22, number of remaining anomalous nodes is 9573
+Debug: seed node is 09d0bbb6-ca46-43fd-871e-535febd1be06-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004155874252319336 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 23, number of remaining anomalous nodes is 9573
+Debug: seed node is 0a867f45-819f-4694-8029-4bb8f85f37fc-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0033974647521972656 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 24, number of remaining anomalous nodes is 9573
+Debug: seed node is 0fdc1c41-fc43-405b-98b7-d62782b463ac-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0033211708068847656 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 25, number of remaining anomalous nodes is 9573
+Debug: seed node is 10e60a86-b0eb-4d63-b96b-f0c95e858600-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0032095909118652344 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 26, number of remaining anomalous nodes is 9573
+Debug: seed node is 125681c7-b9ad-4f4c-8b76-50029f1e655e-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0033974647521972656 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 27, number of remaining anomalous nodes is 9573
+Debug: seed node is 17599ebd-a5ff-4cf7-9d53-0f4fa9e422d2-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0034439563751220703 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 28, number of remaining anomalous nodes is 9573
+Debug: seed node is 18bdf7a2-ed4b-4243-903f-1cff1669dabe-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0032761096954345703 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 29, number of remaining anomalous nodes is 9573
+Debug: seed node is c89ee82b-5eb3-4596-8d9d-53451457263d-module
+Constructed a subgraph with 56 nodes and 84 edges
+The traverse time is:  0.003828763961791992 seconds.
+DEBUG: number of correlated_anomalies_nodes 825
+In seed number 30, number of remaining anomalous nodes is 9518
+Debug: seed node is deec799c-b7ca-43b4-a75d-1d9f326c717c-module
+Constructed a subgraph with 107 nodes and 109 edges
+The traverse time is:  0.004755973815917969 seconds.
+DEBUG: number of correlated_anomalies_nodes 932
+In seed number 31, number of remaining anomalous nodes is 9412
+Debug: seed node is d8785634-f785-478c-adaa-466f8cc93372-module
+Constructed a subgraph with 5 nodes and 167 edges
+The traverse time is:  0.0029447078704833984 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 32, number of remaining anomalous nodes is 9408
+Debug: seed node is 262ad030-0299-4f56-821b-93da21ed10c2-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004186868667602539 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 33, number of remaining anomalous nodes is 9408
+Debug: seed node is 30438e2c-e8e8-4df8-a7be-d32daecb5b61-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003708362579345703 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 34, number of remaining anomalous nodes is 9408
+Debug: seed node is 34e621ab-7ed1-4c1e-96ca-3d0306a51d9d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0035169124603271484 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 35, number of remaining anomalous nodes is 9408
+Debug: seed node is af3e3f46-24a6-44a8-9f74-b8b735865402-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003962516784667969 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 36, number of remaining anomalous nodes is 9408
+Debug: seed node is eda97392-a44d-470d-9a62-a6a4d5c019e7-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0039157867431640625 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 37, number of remaining anomalous nodes is 9408
+Debug: seed node is 9ef4333c-a08c-42b6-8611-d466de142f5d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004285335540771484 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 38, number of remaining anomalous nodes is 9408
+Debug: seed node is 15e4f97e-da0d-4277-a944-c5d0fd662cca-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003859281539916992 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 39, number of remaining anomalous nodes is 9408
+Debug: seed node is b65fba8b-4b84-47dc-abbc-5e250a4ff219-module
+Constructed a subgraph with 3 nodes and 26 edges
+The traverse time is:  0.004209280014038086 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 40, number of remaining anomalous nodes is 9407
+Debug: seed node is 217b6bcf-dcac-4c8c-94c1-b962409af058-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0035321712493896484 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 41, number of remaining anomalous nodes is 9407
+Debug: seed node is 901eaaa1-a86e-4663-a7a0-38b3940061b7-module
+Constructed a subgraph with 9 nodes and 9 edges
+The traverse time is:  0.0048427581787109375 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 42, number of remaining anomalous nodes is 9400
+Debug: seed node is 044f7c08-78f5-4c9d-a957-d9aeaf902910-module
+subgraph is less than  3 nodes
+The traverse time is:  0.008043527603149414 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 43, number of remaining anomalous nodes is 9400
+Debug: seed node is 252b4aef-fcd7-434f-bbde-f92604b2c151-module
+Constructed a subgraph with 22 nodes and 21 edges
+The traverse time is:  0.003838062286376953 seconds.
+DEBUG: number of correlated_anomalies_nodes 968
+In seed number 44, number of remaining anomalous nodes is 9379
+Debug: seed node is 7c30326d-eead-45fc-b098-683ea9e13001-flow
+Constructed a subgraph with 17 nodes and 16 edges
+The traverse time is:  0.002821207046508789 seconds.
+DEBUG: number of correlated_anomalies_nodes 985
+In seed number 45, number of remaining anomalous nodes is 9362
+Debug: seed node is 63028e08-b3e3-4021-ad12-ba11b64b1a76-flow
+Constructed a subgraph with 12 nodes and 22 edges
+The traverse time is:  0.00400853157043457 seconds.
+DEBUG: number of correlated_anomalies_nodes 997
+In seed number 46, number of remaining anomalous nodes is 9352
+Debug: seed node is 42a52f8d-86f0-4802-86a7-e3505a8d3e4e-flow
+Constructed a subgraph with 437 nodes and 526 edges
+The traverse time is:  0.014760255813598633 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 47, number of remaining anomalous nodes is 8915
+Debug: seed node is 9a0ab86e-8a43-457a-ae5f-9f2e76f13f42-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004298210144042969 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 48, number of remaining anomalous nodes is 8915
+Debug: seed node is 2c2ffcc2-2ab3-4caf-8015-3f0ee6df6847-flow
+Constructed a subgraph with 417 nodes and 551 edges
+The traverse time is:  0.009392261505126953 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 49, number of remaining anomalous nodes is 8498
+Debug: seed node is f797803f-5525-46fc-a17d-532b4d1716c0-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.005658626556396484 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 50, number of remaining anomalous nodes is 8498
+Debug: seed node is 42afc180-fd30-42ea-9902-057b73296d14-flow
+Constructed a subgraph with 181 nodes and 342 edges
+The traverse time is:  0.007338762283325195 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 51, number of remaining anomalous nodes is 8318
+Debug: seed node is 656c0748-9ac2-4cec-9cb1-4d50c8973c22-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.003939151763916016 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 52, number of remaining anomalous nodes is 8318
+Debug: seed node is d78fed26-41bb-4f29-b838-a399c39da2d6-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.0034465789794921875 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 53, number of remaining anomalous nodes is 8318
+Debug: seed node is 82a9d235-5f3c-4c11-a4a4-6a5133f88892-flow
+Constructed a subgraph with 4 nodes and 6 edges
+The traverse time is:  0.005087375640869141 seconds.
+DEBUG: number of correlated_anomalies_nodes 2036
+In seed number 54, number of remaining anomalous nodes is 8315
+Debug: seed node is a42e8c54-3406-4569-a83d-f1c21ed0f012-flow
+Constructed a subgraph with 3 nodes and 322 edges
+The traverse time is:  0.0045337677001953125 seconds.
+DEBUG: number of correlated_anomalies_nodes 2037
+In seed number 55, number of remaining anomalous nodes is 8314
+Debug: seed node is 2dacfcf6-0d09-42b6-9a42-9a7cd611ecbb-flow
+Constructed a subgraph with 3 nodes and 5 edges
+The traverse time is:  0.003227710723876953 seconds.
+DEBUG: number of correlated_anomalies_nodes 2040
+In seed number 56, number of remaining anomalous nodes is 8312
+Debug: seed node is 704c241b-a024-4f2b-a1f2-4ab18199cd56-flow
+Constructed a subgraph with 5 nodes and 239 edges
+The traverse time is:  0.005261421203613281 seconds.
+DEBUG: number of correlated_anomalies_nodes 2044
+In seed number 57, number of remaining anomalous nodes is 8309
+Debug: seed node is 7d9e1e23-5bdb-42dc-9ee3-9d464cc38f27-flow
+Constructed a subgraph with 105 nodes and 497 edges
+The traverse time is:  0.006785869598388672 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 58, number of remaining anomalous nodes is 8205
+Debug: seed node is 579c4101-5eb7-4f19-a0cd-12ac25d134ec-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.0043642520904541016 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 59, number of remaining anomalous nodes is 8205
+The total traverse time is:  0.5940594673156738 seconds.
+Number of subgraphs before removing duplication 17
+Number of removed duplicated subgraphs is 0
+Number of constructed subgraphs: 17
+Number of correlated anomalies nodes: 2136
+Number of disconnected nodes 8205
+--------------------------------------
+subgraph 0 actions are between: 2019-09-25 13:42:32  and  2019-09-25 14:00:46
+Number of Nodes: 769 , Number of edges: 1238
+--------------------------------------
+subgraph 1 actions are between: 2019-09-25 09:19:41  and  2019-09-25 10:39:42
+Number of Nodes: 56 , Number of edges: 84
+The subgraph has 1 actions (0.012%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 2 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:22:11
+Number of Nodes: 107 , Number of edges: 109
+--------------------------------------
+subgraph 3 actions are between: 2019-09-25 11:20:54  and  2019-09-25 14:00:32
+Number of Nodes: 5 , Number of edges: 167
+--------------------------------------
+subgraph 4 actions are between: 2019-09-25 13:42:39  and  2019-09-25 14:00:46
+Number of Nodes: 3 , Number of edges: 26
+--------------------------------------
+subgraph 5 actions are between: 2019-09-25 13:43:46  and  2019-09-25 14:23:05
+Number of Nodes: 9 , Number of edges: 9
+--------------------------------------
+subgraph 6 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:27:58
+Number of Nodes: 22 , Number of edges: 21
+--------------------------------------
+subgraph 7 actions are between: 2019-09-25 09:18:26  and  2019-09-25 09:18:37
+Number of Nodes: 17 , Number of edges: 16
+The subgraph has 16 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 8 actions are between: 2019-09-25 09:06:00  and  2019-09-25 12:29:00
+Number of Nodes: 12 , Number of edges: 22
+The subgraph has 12 actions (0.545%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 9 actions are between: 2019-09-25 09:19:57  and  2019-09-25 09:20:57
+Number of Nodes: 437 , Number of edges: 526
+The subgraph has 526 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 10 actions are between: 2019-09-25 13:43:48  and  2019-09-25 14:00:31
+Number of Nodes: 417 , Number of edges: 551
+--------------------------------------
+subgraph 11 actions are between: 2019-09-25 13:42:44  and  2019-09-25 14:00:25
+Number of Nodes: 181 , Number of edges: 342
+--------------------------------------
+subgraph 12 actions are between: 2019-09-25 11:06:46  and  2019-09-25 11:06:51
+Number of Nodes: 4 , Number of edges: 6
+--------------------------------------
+subgraph 13 actions are between: 2019-09-25 11:20:55  and  2019-09-25 14:00:32
+Number of Nodes: 3 , Number of edges: 322
+--------------------------------------
+subgraph 14 actions are between: 2019-09-25 10:50:29  and  2019-09-25 10:50:33
+Number of Nodes: 3 , Number of edges: 5
+--------------------------------------
+subgraph 15 actions are between: 2019-09-25 10:29:15  and  2019-09-25 14:00:29
+Number of Nodes: 5 , Number of edges: 239
+--------------------------------------
+subgraph 16 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:38:02
+Number of Nodes: 105 , Number of edges: 497
+----------------------------------------
+
+Total Number of Predicted Anomalies Nodes in correlated subgraphs 2136
+Total Number of Predicted Anomalies, Labeled Malicious Nodes in correlated subgraphs 6
+Total Number of Predicted Anomalies, Labeled Benign Nodes in correlated subgraphs 2130
+
+Total Number of Predicted Normal Nodes in correlated subgraphs 13
+Total Number of Predicted Normal, Labeled Malicious Nodes in correlated subgraphs 0
+Total Number of Predicted Normal, Labeled Benign Nodes in correlated subgraphs 13
+       number_of_nodes  number_of_edges  subgraph_anomaly_score
+count        17.000000        17.000000               17.000000
+mean        126.764706       245.882353               66.981567
+std         215.421543       321.979790              152.634395
+min           3.000000         5.000000                0.985652
+25%           5.000000        21.000000                2.301096
+50%          17.000000       109.000000               15.706270
+75%         107.000000       342.000000               52.795118
+max         769.000000      1238.000000              635.436354
+Evaluate Node anomaly detection after subgraph construction (with all anomalous subgraphs) 
+Evaluate with abnormality level: Moderate
+evaluate with anomalous subgraphs that has ['Moderate', 'Significant', 'Critical'] severity levels 
+Number of subgraphs is  9
+
+*******************************************
+TP: 131, FP: 17, FN: 39, TN: 153946
+Precision: 0.885, Recall: 0.771, Fscore: 0.824
+MCC: 0.826
+Computed related nodes in  20.300917625427246
+
+*******************************************
+The subgraph construction time is:  57.790766954422 seconds.
+The subgraph detection time is:  58.056849002838135 seconds.
+None
+Memory usage (ru_maxrss) :  2397.03515625  MB
+Memory usage (psutil) :  2073.0625 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  18.212890625
+used virtual memory GB: 2.302509307861328  percent 29.7
+Check IOCs in disconnected anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Check IOCs in anomalies nodes correlated into subgraphs
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+investigating subgraph:  0
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  1
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  2
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  3
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  4
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  5
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  6
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  7
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  8
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  9
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  10
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  11
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  12
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  13
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  14
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  15
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  16
+The subgraph doesn't cover any attack IOCs
+Number of covered IOCs correlated into subgraphs : 1
+Covered IOCs in all constructed subgraphs {'53.192.68.50'}
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn    fp    fn       tpr      fpr       mcc  subgraph_detection_time  memory_usage_mb
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0   1.0   1.0  1.000000  1.00000  1.000000                 1.000000         1.000000
+mean   0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+std         NaN        NaN       NaN        NaN    NaN       NaN   NaN   NaN       NaN      NaN       NaN                      NaN              NaN
+min    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+25%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+50%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+75%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+max    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                58.056849      2397.035156
+Total time:  112.49136137962341 seconds.
+Namespace(dataset='optc', host='SysClient0051', runs=1, exp_name='Full_Script_Test', inv_exp_name='expand_1_hop_MaxEdges5000_K15_ly3', model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', root_path='../dataset/darpa_optc/SysClient0051/experiments/', number_of_hops=1, abnormality_level='Moderate', max_edges=5000, top_k=15, top_k_anomalous_subgraphs=10, min_nodes=3, expand_2_hop='no', top_k_percent=None, anomalies_path_only=False, backwards_only=False, anomalies_or_process_only=False, draw_subgraphs=False, get_node_attrs=True, construct_from_anomaly_subgraph=True, remove_duplicated_subgraph=True, correlate_anomalous_once=True, process_centric=False)
+Check Covered IOCs in all dataset nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Extracting ../dataset/darpa_optc/SysClient0051/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=7.357536, ru_stime=1.6850299999999998, ru_maxrss=901700, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=274984, ru_majflt=1203, ru_nswap=0, ru_inblock=429536, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=48049, ru_nivcsw=129)
+DEBUG: Number of testing cases  154133
+DEBUG:  {'FILE': 0, 'FLOW': 1, 'MODULE': 2, 'PROCESS': 3, 'REGISTRY': 4, 'TASK': 5, 'THREAD': 6, ('PROCESS', 'ADD', 'REGISTRY'): 0, ('PROCESS', 'CREATE', 'FILE'): 1, ('PROCESS', 'CREATE', 'PROCESS'): 2, ('PROCESS', 'CREATE', 'TASK'): 3, ('PROCESS', 'CREATE', 'THREAD'): 4, ('PROCESS', 'DELETE', 'FILE'): 5, ('PROCESS', 'DELETE', 'TASK'): 6, ('PROCESS', 'EDIT', 'REGISTRY'): 7, ('PROCESS', 'LOAD', 'MODULE'): 8, ('PROCESS', 'MESSAGE_INBOUND', 'FLOW'): 9, ('PROCESS', 'MESSAGE_OUTBOUND', 'FLOW'): 10, ('PROCESS', 'MODIFY', 'FILE'): 11, ('PROCESS', 'MODIFY', 'TASK'): 12, ('PROCESS', 'OPEN', 'PROCESS'): 13, ('PROCESS', 'OPEN_INBOUND', 'FLOW'): 14, ('PROCESS', 'READ', 'FILE'): 15, ('PROCESS', 'REMOTE_CREATE', 'THREAD'): 16, ('PROCESS', 'REMOVE', 'REGISTRY'): 17, ('PROCESS', 'RENAME', 'FILE'): 18, ('PROCESS', 'START', 'TASK'): 19, ('PROCESS', 'START_INBOUND', 'FLOW'): 20, ('PROCESS', 'START_OUTBOUND', 'FLOW'): 21, ('PROCESS', 'TERMINATE', 'PROCESS'): 22, ('PROCESS', 'TERMINATE', 'THREAD'): 23, ('PROCESS', 'WRITE', 'FILE'): 24, ('REGISTRY', 'inv_ADD', 'PROCESS'): 25, ('FILE', 'inv_CREATE', 'PROCESS'): 26, ('PROCESS', 'inv_CREATE', 'PROCESS'): 27, ('TASK', 'inv_CREATE', 'PROCESS'): 28, ('THREAD', 'inv_CREATE', 'PROCESS'): 29, ('FILE', 'inv_DELETE', 'PROCESS'): 30, ('TASK', 'inv_DELETE', 'PROCESS'): 31, ('REGISTRY', 'inv_EDIT', 'PROCESS'): 32, ('MODULE', 'inv_LOAD', 'PROCESS'): 33, ('FLOW', 'inv_MESSAGE_INBOUND', 'PROCESS'): 34, ('FLOW', 'inv_MESSAGE_OUTBOUND', 'PROCESS'): 35, ('FILE', 'inv_MODIFY', 'PROCESS'): 36, ('TASK', 'inv_MODIFY', 'PROCESS'): 37, ('PROCESS', 'inv_OPEN', 'PROCESS'): 38, ('FLOW', 'inv_OPEN_INBOUND', 'PROCESS'): 39, ('FILE', 'inv_READ', 'PROCESS'): 40, ('THREAD', 'inv_REMOTE_CREATE', 'PROCESS'): 41, ('REGISTRY', 'inv_REMOVE', 'PROCESS'): 42, ('FILE', 'inv_RENAME', 'PROCESS'): 43, ('TASK', 'inv_START', 'PROCESS'): 44, ('FLOW', 'inv_START_INBOUND', 'PROCESS'): 45, ('FLOW', 'inv_START_OUTBOUND', 'PROCESS'): 46, ('PROCESS', 'inv_TERMINATE', 'PROCESS'): 47, ('THREAD', 'inv_TERMINATE', 'PROCESS'): 48, ('FILE', 'inv_WRITE', 'PROCESS'): 49}
+DEBUG: edge_index stats tensor(9914679469400) tensor(0) tensor(720396)
+******************************************
+Run number: 0
+Seed:  360
+Number of anomalies nodes:  10341
+malicious nodes per node type: node_type
+FLOW       98
+FILE       43
+MODULE     22
+PROCESS     7
+Name: count, dtype: int64
+Number of benign nodes predicted anomalies:  10303
+Number of malicious nodes predicted anomalies:  38
+Number of nodes labelled malicious:  170
+Check Covered IOCs in all raised anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Number of inserted anomalies nodes: 10341
+Number of nodes with attributes 16858
+Total number of triples before dropping node attributes 394019
+Total number of triples after dropping node attributes 394019
+Total number of triples before dropping duplicated actions (within one second) 394019
+Total number of triples after dropping duplicated actions (within one second) 362685
+Number of nodes in queried subgraph object: 19019
+Number of edges in queried subgraph object: 362685
+The subgraph query time is:  43.081400871276855 seconds.
+Number of initially disconnected nodes nodes: 0
+Number of initially correlated nodes: 10341
+Total number of MODULE nodes is 2389 
+Number of seed nodes for   MODULE is 15
+Total number of PROCESS nodes is 296 
+Number of seed nodes for   PROCESS is 15
+Total number of FLOW nodes is 2171 
+Number of seed nodes for   FLOW is 15
+Total number of FILE nodes is 5281 
+Number of seed nodes for   FILE is 15
+Total Number of seed nodes: 60
+Debug: seed node is bf78bcd8-4b44-459a-b655-87fb40916a87-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0022864341735839844 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 0, number of remaining anomalous nodes is 10341
+Debug: seed node is 94069d7f-bc7a-414b-a448-a532dd605a42-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0023479461669921875 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 1, number of remaining anomalous nodes is 10341
+Debug: seed node is 63b990c1-6b8a-4695-9e3d-8c7c9f0e02ae-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0023086071014404297 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 2, number of remaining anomalous nodes is 10341
+Debug: seed node is 0e980426-0276-49b0-8982-5284ab43e473-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0022859573364257812 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 3, number of remaining anomalous nodes is 10341
+Debug: seed node is 125a3b27-9f61-4650-b019-01899997af78-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0029439926147460938 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 4, number of remaining anomalous nodes is 10341
+Debug: seed node is 2c092e10-84d3-4755-bb26-08557e182eeb-process
+subgraph is less than  3 nodes
+The traverse time is:  0.002537250518798828 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 5, number of remaining anomalous nodes is 10341
+Debug: seed node is 2ece20b1-1458-4a25-89c5-7f53fef46853-process
+subgraph is less than  3 nodes
+The traverse time is:  0.002360820770263672 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 6, number of remaining anomalous nodes is 10341
+Debug: seed node is 4402d5fa-9233-4b10-bae2-c4c0f90556d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0024602413177490234 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 7, number of remaining anomalous nodes is 10341
+Debug: seed node is 53a9c611-bbd6-43ae-aa00-046a72d59cb8-process
+subgraph is less than  3 nodes
+The traverse time is:  0.002551555633544922 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 8, number of remaining anomalous nodes is 10341
+Debug: seed node is 7b8a7fc0-789c-406a-a5e3-7c053e063bfc-process
+subgraph is less than  3 nodes
+The traverse time is:  0.00298309326171875 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 9, number of remaining anomalous nodes is 10341
+Debug: seed node is b91b7933-fa21-4c15-a452-37d9e0348a44-process
+subgraph is less than  3 nodes
+The traverse time is:  0.002420186996459961 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 10, number of remaining anomalous nodes is 10341
+Debug: seed node is c4f80ddc-7d96-4602-ac54-a7285d3086d2-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0026865005493164062 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 11, number of remaining anomalous nodes is 10341
+Debug: seed node is cfd9370a-342c-487f-95e8-963f10cc7fd1-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0033338069915771484 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 12, number of remaining anomalous nodes is 10341
+Debug: seed node is e0008223-ea2a-4cec-83b1-a448969ee998-process
+subgraph is less than  3 nodes
+The traverse time is:  0.0033288002014160156 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 13, number of remaining anomalous nodes is 10341
+Debug: seed node is f44dbb4d-7f7a-4854-8a21-978158d71fe5-process
+subgraph is less than  3 nodes
+The traverse time is:  0.003429889678955078 seconds.
+DEBUG: number of correlated_anomalies_nodes 0
+In seed number 14, number of remaining anomalous nodes is 10341
+Debug: seed node is fcffd937-f9b2-49b6-b63a-e89650930b08-file
+Constructed a subgraph with 769 nodes and 1238 edges
+The traverse time is:  0.018737077713012695 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 15, number of remaining anomalous nodes is 9573
+Debug: seed node is df3b05e9-3493-4524-9566-e64f159d5bc9-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004950761795043945 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 16, number of remaining anomalous nodes is 9573
+Debug: seed node is 01252ae4-2827-4ca1-9fb1-aca67a904ece-file
+subgraph is less than  3 nodes
+The traverse time is:  0.005151271820068359 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 17, number of remaining anomalous nodes is 9573
+Debug: seed node is 01db644f-7c9a-4647-abfa-89f307d810e1-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0038306713104248047 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 18, number of remaining anomalous nodes is 9573
+Debug: seed node is 028afea9-85a6-4525-a77c-6e96a4b81429-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003545999526977539 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 19, number of remaining anomalous nodes is 9573
+Debug: seed node is 02ccec81-8ebd-47f4-9ecf-9575effa6969-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004244804382324219 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 20, number of remaining anomalous nodes is 9573
+Debug: seed node is 03301db4-a901-4eb5-be9d-ed41c394749c-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0032122135162353516 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 21, number of remaining anomalous nodes is 9573
+Debug: seed node is 05504f57-2ad2-42e4-b227-7111346bba01-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0037894248962402344 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 22, number of remaining anomalous nodes is 9573
+Debug: seed node is 09d0bbb6-ca46-43fd-871e-535febd1be06-file
+subgraph is less than  3 nodes
+The traverse time is:  0.003947734832763672 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 23, number of remaining anomalous nodes is 9573
+Debug: seed node is 0a867f45-819f-4694-8029-4bb8f85f37fc-file
+subgraph is less than  3 nodes
+The traverse time is:  0.004128456115722656 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 24, number of remaining anomalous nodes is 9573
+Debug: seed node is 0fdc1c41-fc43-405b-98b7-d62782b463ac-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0030977725982666016 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 25, number of remaining anomalous nodes is 9573
+Debug: seed node is 10e60a86-b0eb-4d63-b96b-f0c95e858600-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0027222633361816406 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 26, number of remaining anomalous nodes is 9573
+Debug: seed node is 125681c7-b9ad-4f4c-8b76-50029f1e655e-file
+subgraph is less than  3 nodes
+The traverse time is:  0.002791166305541992 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 27, number of remaining anomalous nodes is 9573
+Debug: seed node is 17599ebd-a5ff-4cf7-9d53-0f4fa9e422d2-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0029659271240234375 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 28, number of remaining anomalous nodes is 9573
+Debug: seed node is 18bdf7a2-ed4b-4243-903f-1cff1669dabe-file
+subgraph is less than  3 nodes
+The traverse time is:  0.0027098655700683594 seconds.
+DEBUG: number of correlated_anomalies_nodes 769
+In seed number 29, number of remaining anomalous nodes is 9573
+Debug: seed node is c89ee82b-5eb3-4596-8d9d-53451457263d-module
+Constructed a subgraph with 56 nodes and 84 edges
+The traverse time is:  0.0034835338592529297 seconds.
+DEBUG: number of correlated_anomalies_nodes 825
+In seed number 30, number of remaining anomalous nodes is 9518
+Debug: seed node is deec799c-b7ca-43b4-a75d-1d9f326c717c-module
+Constructed a subgraph with 107 nodes and 109 edges
+The traverse time is:  0.004942655563354492 seconds.
+DEBUG: number of correlated_anomalies_nodes 932
+In seed number 31, number of remaining anomalous nodes is 9412
+Debug: seed node is d8785634-f785-478c-adaa-466f8cc93372-module
+Constructed a subgraph with 5 nodes and 167 edges
+The traverse time is:  0.003111124038696289 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 32, number of remaining anomalous nodes is 9408
+Debug: seed node is 262ad030-0299-4f56-821b-93da21ed10c2-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0035371780395507812 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 33, number of remaining anomalous nodes is 9408
+Debug: seed node is 30438e2c-e8e8-4df8-a7be-d32daecb5b61-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0036346912384033203 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 34, number of remaining anomalous nodes is 9408
+Debug: seed node is 34e621ab-7ed1-4c1e-96ca-3d0306a51d9d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0032634735107421875 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 35, number of remaining anomalous nodes is 9408
+Debug: seed node is af3e3f46-24a6-44a8-9f74-b8b735865402-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003185272216796875 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 36, number of remaining anomalous nodes is 9408
+Debug: seed node is eda97392-a44d-470d-9a62-a6a4d5c019e7-module
+subgraph is less than  3 nodes
+The traverse time is:  0.003041505813598633 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 37, number of remaining anomalous nodes is 9408
+Debug: seed node is 9ef4333c-a08c-42b6-8611-d466de142f5d-module
+subgraph is less than  3 nodes
+The traverse time is:  0.002946615219116211 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 38, number of remaining anomalous nodes is 9408
+Debug: seed node is 15e4f97e-da0d-4277-a944-c5d0fd662cca-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0037555694580078125 seconds.
+DEBUG: number of correlated_anomalies_nodes 937
+In seed number 39, number of remaining anomalous nodes is 9408
+Debug: seed node is b65fba8b-4b84-47dc-abbc-5e250a4ff219-module
+Constructed a subgraph with 3 nodes and 26 edges
+The traverse time is:  0.003983497619628906 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 40, number of remaining anomalous nodes is 9407
+Debug: seed node is 217b6bcf-dcac-4c8c-94c1-b962409af058-module
+subgraph is less than  3 nodes
+The traverse time is:  0.0025985240936279297 seconds.
+DEBUG: number of correlated_anomalies_nodes 938
+In seed number 41, number of remaining anomalous nodes is 9407
+Debug: seed node is 901eaaa1-a86e-4663-a7a0-38b3940061b7-module
+Constructed a subgraph with 9 nodes and 9 edges
+The traverse time is:  0.0046007633209228516 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 42, number of remaining anomalous nodes is 9400
+Debug: seed node is 044f7c08-78f5-4c9d-a957-d9aeaf902910-module
+subgraph is less than  3 nodes
+The traverse time is:  0.004991054534912109 seconds.
+DEBUG: number of correlated_anomalies_nodes 946
+In seed number 43, number of remaining anomalous nodes is 9400
+Debug: seed node is 252b4aef-fcd7-434f-bbde-f92604b2c151-module
+Constructed a subgraph with 22 nodes and 21 edges
+The traverse time is:  0.0024313926696777344 seconds.
+DEBUG: number of correlated_anomalies_nodes 968
+In seed number 44, number of remaining anomalous nodes is 9379
+Debug: seed node is 7c30326d-eead-45fc-b098-683ea9e13001-flow
+Constructed a subgraph with 17 nodes and 16 edges
+The traverse time is:  0.0023581981658935547 seconds.
+DEBUG: number of correlated_anomalies_nodes 985
+In seed number 45, number of remaining anomalous nodes is 9362
+Debug: seed node is 63028e08-b3e3-4021-ad12-ba11b64b1a76-flow
+Constructed a subgraph with 12 nodes and 22 edges
+The traverse time is:  0.004098176956176758 seconds.
+DEBUG: number of correlated_anomalies_nodes 997
+In seed number 46, number of remaining anomalous nodes is 9352
+Debug: seed node is 42a52f8d-86f0-4802-86a7-e3505a8d3e4e-flow
+Constructed a subgraph with 437 nodes and 526 edges
+The traverse time is:  0.010520696640014648 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 47, number of remaining anomalous nodes is 8915
+Debug: seed node is 9a0ab86e-8a43-457a-ae5f-9f2e76f13f42-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.005231380462646484 seconds.
+DEBUG: number of correlated_anomalies_nodes 1434
+In seed number 48, number of remaining anomalous nodes is 8915
+Debug: seed node is 2c2ffcc2-2ab3-4caf-8015-3f0ee6df6847-flow
+Constructed a subgraph with 417 nodes and 551 edges
+The traverse time is:  0.009694099426269531 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 49, number of remaining anomalous nodes is 8498
+Debug: seed node is f797803f-5525-46fc-a17d-532b4d1716c0-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.00441741943359375 seconds.
+DEBUG: number of correlated_anomalies_nodes 1851
+In seed number 50, number of remaining anomalous nodes is 8498
+Debug: seed node is 42afc180-fd30-42ea-9902-057b73296d14-flow
+Constructed a subgraph with 181 nodes and 342 edges
+The traverse time is:  0.006145477294921875 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 51, number of remaining anomalous nodes is 8318
+Debug: seed node is 656c0748-9ac2-4cec-9cb1-4d50c8973c22-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.004122495651245117 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 52, number of remaining anomalous nodes is 8318
+Debug: seed node is d78fed26-41bb-4f29-b838-a399c39da2d6-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.0027735233306884766 seconds.
+DEBUG: number of correlated_anomalies_nodes 2032
+In seed number 53, number of remaining anomalous nodes is 8318
+Debug: seed node is 82a9d235-5f3c-4c11-a4a4-6a5133f88892-flow
+Constructed a subgraph with 4 nodes and 6 edges
+The traverse time is:  0.004420042037963867 seconds.
+DEBUG: number of correlated_anomalies_nodes 2036
+In seed number 54, number of remaining anomalous nodes is 8315
+Debug: seed node is a42e8c54-3406-4569-a83d-f1c21ed0f012-flow
+Constructed a subgraph with 3 nodes and 322 edges
+The traverse time is:  0.004221677780151367 seconds.
+DEBUG: number of correlated_anomalies_nodes 2037
+In seed number 55, number of remaining anomalous nodes is 8314
+Debug: seed node is 2dacfcf6-0d09-42b6-9a42-9a7cd611ecbb-flow
+Constructed a subgraph with 3 nodes and 5 edges
+The traverse time is:  0.0033049583435058594 seconds.
+DEBUG: number of correlated_anomalies_nodes 2040
+In seed number 56, number of remaining anomalous nodes is 8312
+Debug: seed node is 704c241b-a024-4f2b-a1f2-4ab18199cd56-flow
+Constructed a subgraph with 5 nodes and 239 edges
+The traverse time is:  0.004358768463134766 seconds.
+DEBUG: number of correlated_anomalies_nodes 2044
+In seed number 57, number of remaining anomalous nodes is 8309
+Debug: seed node is 7d9e1e23-5bdb-42dc-9ee3-9d464cc38f27-flow
+Constructed a subgraph with 105 nodes and 497 edges
+The traverse time is:  0.005904197692871094 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 58, number of remaining anomalous nodes is 8205
+Debug: seed node is 579c4101-5eb7-4f19-a0cd-12ac25d134ec-flow
+subgraph is less than  3 nodes
+The traverse time is:  0.003989696502685547 seconds.
+DEBUG: number of correlated_anomalies_nodes 2149
+In seed number 59, number of remaining anomalous nodes is 8205
+The total traverse time is:  0.5031864643096924 seconds.
+Number of subgraphs before removing duplication 17
+Number of removed duplicated subgraphs is 0
+Number of constructed subgraphs: 17
+Number of correlated anomalies nodes: 2136
+Number of disconnected nodes 8205
+--------------------------------------
+subgraph 0 actions are between: 2019-09-25 13:42:32  and  2019-09-25 14:00:46
+Number of Nodes: 769 , Number of edges: 1238
+--------------------------------------
+subgraph 1 actions are between: 2019-09-25 09:19:41  and  2019-09-25 10:39:42
+Number of Nodes: 56 , Number of edges: 84
+The subgraph has 1 actions (0.012%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 2 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:22:11
+Number of Nodes: 107 , Number of edges: 109
+--------------------------------------
+subgraph 3 actions are between: 2019-09-25 11:20:54  and  2019-09-25 14:00:32
+Number of Nodes: 5 , Number of edges: 167
+--------------------------------------
+subgraph 4 actions are between: 2019-09-25 13:42:39  and  2019-09-25 14:00:46
+Number of Nodes: 3 , Number of edges: 26
+--------------------------------------
+subgraph 5 actions are between: 2019-09-25 13:43:46  and  2019-09-25 14:23:05
+Number of Nodes: 9 , Number of edges: 9
+--------------------------------------
+subgraph 6 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:27:58
+Number of Nodes: 22 , Number of edges: 21
+--------------------------------------
+subgraph 7 actions are between: 2019-09-25 09:18:26  and  2019-09-25 09:18:37
+Number of Nodes: 17 , Number of edges: 16
+The subgraph has 16 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 8 actions are between: 2019-09-25 09:06:00  and  2019-09-25 12:29:00
+Number of Nodes: 12 , Number of edges: 22
+The subgraph has 12 actions (0.545%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 9 actions are between: 2019-09-25 09:19:57  and  2019-09-25 09:20:57
+Number of Nodes: 437 , Number of edges: 526
+The subgraph has 526 actions (1.0%) within CustomPowerShell attack time range
+--------------------------------------
+subgraph 10 actions are between: 2019-09-25 13:43:48  and  2019-09-25 14:00:31
+Number of Nodes: 417 , Number of edges: 551
+--------------------------------------
+subgraph 11 actions are between: 2019-09-25 13:42:44  and  2019-09-25 14:00:25
+Number of Nodes: 181 , Number of edges: 342
+--------------------------------------
+subgraph 12 actions are between: 2019-09-25 11:06:46  and  2019-09-25 11:06:51
+Number of Nodes: 4 , Number of edges: 6
+--------------------------------------
+subgraph 13 actions are between: 2019-09-25 11:20:55  and  2019-09-25 14:00:32
+Number of Nodes: 3 , Number of edges: 322
+--------------------------------------
+subgraph 14 actions are between: 2019-09-25 10:50:29  and  2019-09-25 10:50:33
+Number of Nodes: 3 , Number of edges: 5
+--------------------------------------
+subgraph 15 actions are between: 2019-09-25 10:29:15  and  2019-09-25 14:00:29
+Number of Nodes: 5 , Number of edges: 239
+--------------------------------------
+subgraph 16 actions are between: 2019-09-25 14:21:31  and  2019-09-25 14:38:02
+Number of Nodes: 105 , Number of edges: 497
+----------------------------------------
+
+Total Number of Predicted Anomalies Nodes in correlated subgraphs 2136
+Total Number of Predicted Anomalies, Labeled Malicious Nodes in correlated subgraphs 6
+Total Number of Predicted Anomalies, Labeled Benign Nodes in correlated subgraphs 2130
+
+Total Number of Predicted Normal Nodes in correlated subgraphs 13
+Total Number of Predicted Normal, Labeled Malicious Nodes in correlated subgraphs 0
+Total Number of Predicted Normal, Labeled Benign Nodes in correlated subgraphs 13
+       number_of_nodes  number_of_edges  subgraph_anomaly_score
+count        17.000000        17.000000               17.000000
+mean        126.764706       245.882353               66.981567
+std         215.421543       321.979790              152.634395
+min           3.000000         5.000000                0.985652
+25%           5.000000        21.000000                2.301096
+50%          17.000000       109.000000               15.706270
+75%         107.000000       342.000000               52.795118
+max         769.000000      1238.000000              635.436354
+Evaluate Node anomaly detection after subgraph construction (with all anomalous subgraphs) 
+Evaluate with abnormality level: Moderate
+evaluate with anomalous subgraphs that has ['Moderate', 'Significant', 'Critical'] severity levels 
+Number of subgraphs is  9
+
+*******************************************
+TP: 131, FP: 17, FN: 39, TN: 153946
+Precision: 0.885, Recall: 0.771, Fscore: 0.824
+MCC: 0.826
+Computed related nodes in  21.068602323532104
+
+*******************************************
+The subgraph construction time is:  51.20528841018677 seconds.
+The subgraph detection time is:  51.416189670562744 seconds.
+None
+Memory usage (ru_maxrss) :  2397.23046875  MB
+Memory usage (psutil) :  2088.20703125 MB
+The CPU usage is (per process):  0.0
+The CPU usage is :  16.4306640625
+used virtual memory GB: 2.3120689392089844  percent 29.8
+Check IOCs in disconnected anomalies nodes
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+Check IOCs in anomalies nodes correlated into subgraphs
+Number of covered IOCS of attack Malicious_Upgrade  is: 1
+The covered IOCS are: {'53.192.68.50'}
+The total number of covered IOCs is 1
+________________________________________________
+investigating subgraph:  0
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  1
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  2
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  3
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  4
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  5
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  6
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  7
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  8
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  9
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  10
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  11
+The subgraph doesn't cover any attack IOCs
+investigating subgraph:  12
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  13
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  14
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  15
+The covered IOCS of attack Malicious_Upgrade are: {'53.192.68.50'}
+The Subgraph has 0.2 percent of  Malicious_Upgrade  Query Graph IOCs
+investigating subgraph:  16
+The subgraph doesn't cover any attack IOCs
+Number of covered IOCs correlated into subgraphs : 1
+Covered IOCs in all constructed subgraphs {'53.192.68.50'}
+
+************************************************************
+Average performance across all runs:
+       accuracy  precision    recall  f_measure     tp        tn    fp    fn       tpr      fpr       mcc  subgraph_detection_time  memory_usage_mb
+count  1.000000   1.000000  1.000000   1.000000    1.0       1.0   1.0   1.0  1.000000  1.00000  1.000000                  1.00000         1.000000
+mean   0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+std         NaN        NaN       NaN        NaN    NaN       NaN   NaN   NaN       NaN      NaN       NaN                      NaN              NaN
+min    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+25%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+50%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+75%    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+max    0.999637   0.885135  0.770588   0.823899  131.0  153946.0  17.0  39.0  0.770588  0.00011  0.825701                 51.41619      2397.230469
+Total time:  101.6067430973053 seconds.

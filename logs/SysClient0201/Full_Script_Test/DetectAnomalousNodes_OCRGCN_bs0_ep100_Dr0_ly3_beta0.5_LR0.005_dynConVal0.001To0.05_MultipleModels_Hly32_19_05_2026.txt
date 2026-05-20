@@ -1,0 +1,41 @@
+******************************************
+Run number: 0
+Seed:  360
+Namespace(dataset='optc', host='SysClient0201', exp_name='Full_Script_Test', root_path='../dataset/darpa_optc/SysClient0201/experiments/', load_model='OCRGCN_Dr0_ly3_bs0_ep100_beta0.5_LR0.005_Hly32_dynConVal0.001To0.05.model', save_model=None, detector='OCRGCN', multiple_models=True, dynamic_contamination=True, runs=1, num_layers=3, input_layer=64, hidden_channels=32, adjust_hidden_channels=False, n_classes=2, dropout=0.0, beta=0.5, warmup=2, visualize_training=False, lr=0.005, epochs=100, contamination=0.001, batch_size=0, batch_size_percentage=None, flexable_rate=0.001, max_contamination=0.05, top_k=1000, random_features=False, save_emb=False, debug_one_subject=False, debug_subjects=-1)
+Deleting : ../dataset/darpa_optc/SysClient0201/experiments/Full_Script_Test : No such file or directory
+Extracting ../dataset/darpa_optc/SysClient0201/experiments/Full_Script_Test.zip
+Loading necessary files...
+This might take a while.
+Processing graphs...
+Converting graphs into PyG objects...
+Saving...
+resource.struct_rusage(ru_utime=6.68102, ru_stime=1.6879680000000001, ru_maxrss=722292, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=149943, ru_majflt=2350, ru_nswap=0, ru_inblock=665840, ru_oublock=16, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=48563, ru_nivcsw=142)
+dataset init time= 0:00:00.590998  sec.
+Number of relations 52
+Remove  0  malicious samples from training set
+Total Training Samples: 582888
+Number of malicious samples: 0
+Number of benign samples: 582888
+Total Validating Samples: 30805
+Number of malicious samples: 11
+Number of benign samples: 30794
+The contamination based on validating data is: 0.0
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 174543
+Number of malicious samples: 60
+Number of benign samples: 174483
+Size of input layers: 43
+****************************************
+Testing with model for node type: PROCESS
+Remove  0  malicious samples from training set:
+Total Training Samples: 11035
+Number of malicious samples: 0
+Number of benign samples: 11035
+Total Validating Samples: 537
+Number of malicious samples: 9
+Number of benign samples: 528
+The contamination based on validating data is: 0.017
+The contamination has set to be between 0.001  and 0.05
+Total Testing Samples: 3039
+Number of malicious samples: 49
+Number of benign samples: 2990

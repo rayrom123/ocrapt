@@ -159,6 +159,13 @@ elif args.llm_model_source == "ollama":
         llm = Ollama(model=args.llm_model, temperature=0, seed=seed, request_timeout=600,keep_alive=600, context_window=CONTEXT_WINDOW)
 else:
     print("Undefined model source")
+
+# Ensure context window is explicitly set on metadata to prevent negative chunk size calculations
+try:
+    llm.metadata.context_window = 32768
+except Exception:
+    pass
+
 if args.llm_embedding_model_source == "openai":
     os.environ["OPENAI_API_KEY"] = config["openai_api_key"]
     api_key = os.environ["OPENAI_API_KEY"]
@@ -166,6 +173,29 @@ if args.llm_embedding_model_source == "openai":
 elif args.llm_embedding_model_source == "nvidia":
     from llama_index.embeddings.nvidia import NVIDIAEmbedding
     embed_model = NVIDIAEmbedding(model=args.llm_embedding_model, api_key=config["nvidia_api_key"])
+    
+    # Monkeypatch to truncate text to avoid the 512-token API limit
+    orig_get_query_embedding = embed_model.get_query_embedding
+    orig_get_text_embedding = embed_model.get_text_embedding
+    orig_get_text_embeddings = embed_model.get_text_embeddings
+    
+    def safe_get_query_embedding(query: str, *args, **kwargs):
+        if len(query) > 1500:
+            query = query[:1500]
+        return orig_get_query_embedding(query, *args, **kwargs)
+        
+    def safe_get_text_embedding(text: str, *args, **kwargs):
+        if len(text) > 1500:
+            text = text[:1500]
+        return orig_get_text_embedding(text, *args, **kwargs)
+        
+    def safe_get_text_embeddings(texts: List[str], *args, **kwargs):
+        truncated_texts = [t[:1500] if len(t) > 1500 else t for t in texts]
+        return orig_get_text_embeddings(truncated_texts, *args, **kwargs)
+        
+    embed_model.get_query_embedding = safe_get_query_embedding
+    embed_model.get_text_embedding = safe_get_text_embedding
+    embed_model.get_text_embeddings = safe_get_text_embeddings
 elif args.llm_embedding_model_source == "ollama":
     try:
         embed_model = OllamaEmbedding(model_name=args.llm_embedding_model,base_url=config["ollama_ip"])
@@ -445,7 +475,7 @@ def retrieve_and_generated_comprehensive_report(generated_reports_index,split_by
     if (ioc_lst is None) or (len(ioc_lst) == 0):
         return None, None, None
     try:
-        IOC_LIST = '"' + '", "'.join(ioc_lst) + '"'
+        IOC_LIST = '"' + '", "'.join(ioc_lst[:15]) + '"'
     except Exception as e:
         print(f"An error occurred: {e}")
         return None, None, None
@@ -498,13 +528,15 @@ def retrieve_and_summarize_documents(doc_ids,vector_index,processed_reports,spli
             APT_stages = ['Initial Compromise', 'Internal Reconnaissance', 'Command and Control', 'Privilege Escalation', 'Lateral Movement', 'Maintain Persistence', 'Data Exfiltration', 'Covering Tracks']
             filtered_ioc_lst = []
             for stage in APT_stages:
+                chat_engine.reset() # Reset conversation history to prevent context window explosion
                 filtered_ioc_lst.extend(retrieve_IOC_list(chat_engine,retrieve_prompt.replace("{DOC_ID}",doc_id).replace("{STAGE}",stage),processed_reports[doc_id]))
+            chat_engine.reset() # Reset again before the final summarization prompt
         else:
             if retrieve_prompt is None:
                 retrieve_prompt = All_Prompts["retrieve_ioc"]
             filtered_ioc_lst = retrieve_IOC_list(chat_engine,retrieve_prompt.replace("{DOC_ID}",doc_id),processed_reports[doc_id])
         print("Summarizing",doc_id)
-        IOC_LIST = '"' +'", "'.join(filtered_ioc_lst)+'"'
+        IOC_LIST = '"' +'", "'.join(filtered_ioc_lst[:15])+'"'
         this_summarize_prompt = summarize_prompt.replace("{DOC_ID}",doc_id).replace("{IOC_LIST}",IOC_LIST)
         print("Prompt: ",this_summarize_prompt)
         generated_reports[doc_id] = prompt_chat_engine(chat_engine, this_summarize_prompt)
@@ -531,14 +563,17 @@ def retrieve_IOC_list(chat_engine,retrieve_prompt,processed_report=None,filter_h
 def detect_and_filter_hallucination(iocs_list,processed_report):
     print("Filter hallucination from IOCs list")
     n_hallucination = 0
-    filtered_ioc_lst = deepcopy(iocs_list)
+    filtered_ioc_lst = []
     for ioc in iocs_list:
-        matched_ioc = processed_report[processed_report["description"].str.contains(ioc,case=False,regex=False)]
+        # Strip timestamp suffix if present (e.g., "on 2019-09-25 09:20" or "on 09:20")
+        ioc_clean = re.sub(r'\s+on\s+(?:\d{4}-\d{2}-\d{2}\s+)?\d{2}:\d{2}.*$', '', ioc).strip()
+        matched_ioc = processed_report[processed_report["description"].str.contains(ioc_clean,case=False,regex=False)]
         if len(matched_ioc) == 0:
             print("***** Model Hallucination ********")
             print(ioc,"doesn't exist in the document.\n It will be dropped from the list")
             n_hallucination +=1
-            filtered_ioc_lst.remove(ioc)
+        else:
+            filtered_ioc_lst.append(ioc_clean)
     print("Number of detected hallucinations is: ", n_hallucination)
     return filtered_ioc_lst
 
@@ -552,36 +587,36 @@ def flatten_list(nested_list):
     return flat_list
 
 def extract_IOC_list(iocs_str):
-    # Try greedy matching first
-    pattern = r'\[.*\]'
-    match = re.search(pattern, iocs_str, re.DOTALL)
+    # Remove markdown code blocks if any
+    iocs_str = re.sub(r'```(?:python)?\s*[\s\S]*?```', '', iocs_str)
+    
     iocs_list = []
-    if match:
-        list_str = match.group(0)
+    
+    # Try finding all [ ... ] non-greedily first
+    matches = re.findall(r'\[.*?\]', iocs_str, re.DOTALL)
+    for m in matches:
         try:
-            parsed = ast.literal_eval(list_str)
+            parsed = ast.literal_eval(m)
             if isinstance(parsed, list):
-                iocs_list = flatten_list(parsed)
+                iocs_list.extend(flatten_list(parsed))
         except Exception:
             pass
 
     if not iocs_list:
-        # Try non-greedy matching next (find all [ ... ])
-        matches = re.findall(r'\[.*?\]', iocs_str, re.DOTALL)
-        for m in matches:
+        # Try greedy matching
+        pattern = r'\[.*\]'
+        match = re.search(pattern, iocs_str, re.DOTALL)
+        if match:
+            list_str = match.group(0)
             try:
-                parsed = ast.literal_eval(m)
-                if isinstance(parsed, list) and len(parsed) > 0:
-                    flat = flatten_list(parsed)
-                    if len(flat) > 0:
-                        iocs_list = flat
-                        break
+                parsed = ast.literal_eval(list_str)
+                if isinstance(parsed, list):
+                    iocs_list = flatten_list(parsed)
             except Exception:
                 pass
 
     if not iocs_list:
-        # If all literal_eval fails, let's extract strings manually using regex
-        # Find anything inside brackets [ ... ] and extract all single/double quoted strings
+        # If literal_eval fails, extract strings inside brackets manually using regex
         bracket_contents = re.findall(r'\[(.*?)\]', iocs_str, re.DOTALL)
         if bracket_contents:
             extracted = []
@@ -603,17 +638,23 @@ def extract_IOC_list(iocs_str):
     # Filter out invalid IOCs (like filenames, report names, placeholders, etc.)
     filtered = []
     for item in iocs_list:
-        item_strip = item.strip()
+        item_strip = item.strip().strip("'\"`[]")
         item_lower = item_strip.lower()
         if not item_strip:
             continue
-        if item_lower in ["ioc", "iocs"]:
+        if len(item_strip) <= 1:
+            continue
+        if item_lower in ["ioc", "iocs", "ioc1", "ioc2", "ioc3", "process", "flow", "module", "predicate", "timestamp", "subject_attr", "object_attr", "subject_type", "object_type", "message_inbound", "message_outbound", "action", "incoming", "none", "null", "empty"]:
             continue
         if item_lower.endswith(".csv") or item_lower.endswith(".txt") or item_lower.endswith(".json"):
             continue
         if "subgraph" in item_lower or "report" in item_lower:
             continue
-        filtered.append(item_strip)
+        if item_strip.isdigit():
+            continue
+        # Remove duplicates
+        if item_strip not in filtered:
+            filtered.append(item_strip)
     return filtered
 
 def select_key_ioc(generated_reports, ioc_type="IP", report_of_interest=None, visited_iocs=[]):
@@ -621,24 +662,34 @@ def select_key_ioc(generated_reports, ioc_type="IP", report_of_interest=None, vi
     memory = ChatMemoryBuffer.from_defaults(token_limit=TOKEN_LIMIT)
     llm_judge = init_chat_engine(comprehensive_reports_index, All_Prompts["judge_instructions"], memory)
 
-    ioc = prompt_chat_engine(llm_judge, All_Prompts["key_ioc"].replace("{IOC_TYPE}", ioc_type))
+    type_constraints = ""
+    if ioc_type == "IP":
+        type_constraints = "\nCRITICAL: The selected IoC MUST be an IP address (e.g. '142.20.56.52') and NOT a process or file name."
+    elif ioc_type == "process":
+        type_constraints = "\nCRITICAL: The selected IoC MUST be a process name (e.g. 'cmd.exe', 'python.exe') and NOT an IP address or file name."
+    elif ioc_type == "file":
+        type_constraints = "\nCRITICAL: The selected IoC MUST be a file name or path (e.g. 'setup.exe', 'payload.dll') and NOT an IP address or process name."
+
+    key_ioc_prompt = All_Prompts["key_ioc"].replace("{IOC_TYPE}", ioc_type) + type_constraints
+    ioc = prompt_chat_engine(llm_judge, key_ioc_prompt)
     iocs_list = extract_IOC_list(ioc)
     if len(iocs_list) == 0:
         print("No IOC selected from the document")
         return None
     ioc = iocs_list[0].replace("`", "").split("\\")[-1].split("/")[-1].split(" ")[-1].lower()
-    attempt=1
+    attempt = 1
     while ioc in visited_iocs:
         if attempt > MAX_IOC_CONTEXT_ATTEMPT:
             return None
         visited_iocs_str = '"' +'", "'.join(visited_iocs)+'"'
-        ioc = prompt_chat_engine(llm_judge, All_Prompts["following_key_ioc"].replace("{IOC_TYPE}", ioc_type).replace("{VISITED_IOC}",visited_iocs_str))
+        following_key_ioc_prompt = All_Prompts["following_key_ioc"].replace("{IOC_TYPE}", ioc_type).replace("{VISITED_IOC}",visited_iocs_str) + type_constraints
+        ioc = prompt_chat_engine(llm_judge, following_key_ioc_prompt)
         iocs_list = extract_IOC_list(ioc)
         if len(iocs_list) == 0:
             print("No IOC selected from the document")
             return None
         ioc = iocs_list[0].replace("`", "").split("\\")[-1].split("/")[-1].split(" ")[-1].lower()
-        attempt +=1
+        attempt += 1
     return ioc
 
 def ensure_dir(file_path):
